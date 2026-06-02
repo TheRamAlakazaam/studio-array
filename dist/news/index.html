@@ -1,0 +1,194 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Read Array Studio notes on launch strategy, social content, short-form video, and campaign systems."><title>News | Array Studio</title><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet"><script>
+      document.documentElement.classList.add('page-entering');
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.CJ9E14-6.css"></head> <body> <header class="site-header"> <a class="brand" href="/" aria-label="Array Studio home"> <span class="brand-wordmark">Array Studio</span> </a> <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle>
+Menu
+</button> <nav class="site-nav" id="primary-menu" aria-label="Primary navigation" data-site-nav> <a href="/work/"> Work </a><a href="/about/"> About </a><a href="/news/" aria-current="page" class="active"> News </a><a href="/services/"> Services </a><a href="/contact/"> Contact </a> </nav> </header> <div class="page-transition" aria-hidden="true"> <span></span> </div>  <main> <section class="page-hero news-hero" aria-labelledby="news-title"> <p class="eyebrow">News</p> <h1 id="news-title">Notes on launches, content, and attention.</h1> </section> <section class="section news-section" aria-label="News articles"> <div class="news-toolbar" data-reveal> <label class="news-search" aria-label="Search news"> <svg aria-hidden="true" viewBox="0 0 24 24"> <path d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path> </svg> <input type="search" placeholder="Search" autocomplete="off" data-news-search> </label> </div> <div class="news-feature-layout"> <a class="news-lead-card" href="/news/launch-systems-over-one-offs/" data-news-card data-news-search-text="Launch systems beat one-off content A strong campaign is not a single announcement. It is a set of repeatable moves that keep the audience oriented from tease to recap. Ideas May 2026" data-reveal> <img src="/images/array-studio-campaign.png" alt="" loading="eager"> <div> <div class="blog-card-meta"> <span>Ideas</span> <span>May 2026</span> </div> <h2>Launch systems beat one-off content</h2> <p>A strong campaign is not a single announcement. It is a set of repeatable moves that keep the audience oriented from tease to recap.</p> </div> </a> <div class="news-secondary-grid"> <a class="blog-card" href="/news/first-second-video/" data-news-card data-news-search-text="The first second is a creative brief Short-form video works harder when the opening frame is treated as strategy, not decoration. Ideas April 2026" data-reveal> <img src="/images/array-studio-video.png" alt="" loading="lazy"> <div> <div class="blog-card-meta"> <span>Ideas</span> <span>April 2026</span> </div> <h2>The first second is a creative brief</h2> <p>Short-form video works harder when the opening frame is treated as strategy, not decoration.</p> </div> </a><a class="blog-card" href="/news/content-that-feels-connected/" data-news-card data-news-search-text="Why connected content looks more expensive Consistency is not sameness. It is the quiet discipline that makes a small content library feel like a full campaign. Process March 2026" data-reveal> <img src="/images/array-studio-brand.png" alt="" loading="lazy"> <div> <div class="blog-card-meta"> <span>Process</span> <span>March 2026</span> </div> <h2>Why connected content looks more expensive</h2> <p>Consistency is not sameness. It is the quiet discipline that makes a small content library feel like a full campaign.</p> </div> </a><a class="blog-card" href="/news/campaigns-after-launch-day/" data-news-card data-news-search-text="The campaign is not over on launch day The strongest rollouts plan for the weeks after the announcement, when the audience is ready for proof, texture, and repetition. Strategy February 2026" data-reveal> <img src="/images/array-studio-hero.png" alt="" loading="lazy"> <div> <div class="blog-card-meta"> <span>Strategy</span> <span>February 2026</span> </div> <h2>The campaign is not over on launch day</h2> <p>The strongest rollouts plan for the weeks after the announcement, when the audience is ready for proof, texture, and repetition.</p> </div> </a><a class="blog-card" href="/news/small-teams-big-presence/" data-news-card data-news-search-text="Small teams can still build a big public presence A focused message, a tight asset library, and a repeatable publishing rhythm can make a lean team feel much larger. Culture January 2026" data-reveal> <img src="/images/array-studio-campaign.png" alt="" loading="lazy"> <div> <div class="blog-card-meta"> <span>Culture</span> <span>January 2026</span> </div> <h2>Small teams can still build a big public presence</h2> <p>A focused message, a tight asset library, and a repeatable publishing rhythm can make a lean team feel much larger.</p> </div> </a><a class="blog-card" href="/news/planning-a-social-shoot/" data-news-card data-news-search-text="Plan the shoot around the feed A social shoot works best when the formats, crops, captions, and platform behaviors shape production from the beginning. Process December 2025" data-reveal> <img src="/images/array-studio-video.png" alt="" loading="lazy"> <div> <div class="blog-card-meta"> <span>Process</span> <span>December 2025</span> </div> <h2>Plan the shoot around the feed</h2> <p>A social shoot works best when the formats, crops, captions, and platform behaviors shape production from the beginning.</p> </div> </a> </div> </div> </section> <script>
+      const newsSearch = document.querySelector('[data-news-search]');
+      const newsCards = Array.from(document.querySelectorAll('[data-news-card]'));
+
+      newsSearch?.addEventListener('input', () => {
+        const query = newsSearch.value.trim().toLowerCase();
+
+        newsCards.forEach((card) => {
+          const searchText = card.getAttribute('data-news-search-text')?.toLowerCase() || '';
+          card.hidden = Boolean(query) && !searchText.includes(query);
+        });
+      });
+    </script> </main>  <footer class="site-footer"> <div class="footer-inner"> <div class="footer-brand"> <a class="footer-logo" href="/">Array Studio</a> <p>Campaign strategy, brand content, and short-form video.</p> </div> <nav class="footer-nav" aria-label="Footer navigation"> <a href="/work/">Work</a><a href="/about/">About</a><a href="/news/">News</a><a href="/services/">Services</a><a href="/contact/">Contact</a> </nav> <div class="footer-meta"> <nav class="footer-social" aria-label="Social links"> <a href="https://www.instagram.com/wearearraystudio/">Instagram</a><a href="https://www.linkedin.com/company/wearearraystudio/">LinkedIn</a><a href="https://www.youtube.com/@wearearraystudio">YouTube</a><a href="/privacy/">Privacy</a> </nav> <p>&copy; 2026 Array Studio.</p> </div> </div> </footer> <script>
+      const tiltItems = document.querySelectorAll('[data-tilt]');
+
+      tiltItems.forEach((item) => {
+        item.addEventListener('pointermove', (event) => {
+          const bounds = item.getBoundingClientRect();
+          const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+          const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+
+          item.style.setProperty('--rx', `${(-y * 8).toFixed(2)}deg`);
+          item.style.setProperty('--ry', `${(x * 10).toFixed(2)}deg`);
+          item.style.setProperty('--mx', `${(event.clientX - bounds.left).toFixed(0)}px`);
+          item.style.setProperty('--my', `${(event.clientY - bounds.top).toFixed(0)}px`);
+        });
+
+        item.addEventListener('pointerleave', () => {
+          item.style.setProperty('--rx', '0deg');
+          item.style.setProperty('--ry', '0deg');
+        });
+      });
+
+      const revealItems = document.querySelectorAll('[data-reveal]');
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.16 },
+        );
+
+        revealItems.forEach((item) => observer.observe(item));
+      } else {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      }
+
+      const siteHeader = document.querySelector('.site-header');
+      const menuToggle = document.querySelector('[data-menu-toggle]');
+      const siteNav = document.querySelector('[data-site-nav]');
+      const mobileMenuQuery = window.matchMedia('(max-width: 760px)');
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let headerTicking = false;
+      const headerHideOffset = 120;
+      const headerRevealOffset = 24;
+
+      const setMenuOpen = (isOpen) => {
+        siteHeader?.classList.toggle('menu-open', isOpen);
+        document.documentElement.classList.toggle('nav-open', isOpen);
+        menuToggle?.setAttribute('aria-expanded', String(isOpen));
+        if (menuToggle) menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+      };
+
+      const syncMenuMode = () => {
+        const isMobile = mobileMenuQuery.matches;
+
+        menuToggle?.toggleAttribute('hidden', !isMobile);
+        siteNav?.toggleAttribute('aria-hidden', isMobile && !siteHeader?.classList.contains('menu-open'));
+
+        if (!isMobile) {
+          setMenuOpen(false);
+          siteNav?.removeAttribute('aria-hidden');
+        }
+      };
+
+      menuToggle?.addEventListener('click', () => {
+        const isOpen = siteHeader?.classList.contains('menu-open') ?? false;
+        setMenuOpen(!isOpen);
+        syncMenuMode();
+      });
+
+      siteNav?.addEventListener('click', (event) => {
+        if (event.target instanceof HTMLAnchorElement && mobileMenuQuery.matches) {
+          setMenuOpen(false);
+          syncMenuMode();
+        }
+      });
+
+      window.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          setMenuOpen(false);
+          syncMenuMode();
+        }
+      });
+
+      mobileMenuQuery.addEventListener('change', syncMenuMode);
+      syncMenuMode();
+
+      const updateHeader = () => {
+        const currentScrollY = window.scrollY;
+
+        if (siteHeader?.classList.contains('menu-open')) {
+          siteHeader.classList.remove('is-hidden');
+          headerTicking = false;
+          return;
+        }
+
+        if (currentScrollY > headerHideOffset) {
+          siteHeader?.classList.add('is-hidden');
+        } else if (currentScrollY <= headerRevealOffset) {
+          siteHeader?.classList.remove('is-hidden');
+        }
+
+        headerTicking = false;
+      };
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!headerTicking) {
+            window.requestAnimationFrame(updateHeader);
+            headerTicking = true;
+          }
+        },
+        { passive: true },
+      );
+
+      siteHeader?.addEventListener('focusin', () => siteHeader.classList.remove('is-hidden'));
+      updateHeader();
+
+      const finishPageEnter = () => {
+        document.documentElement.classList.remove('page-leaving');
+        window.setTimeout(
+          () => document.documentElement.classList.remove('page-entering'),
+          reducedMotionQuery.matches ? 0 : 520,
+        );
+      };
+
+      const shouldTransition = (anchor) => {
+        const target = anchor.getAttribute('target');
+        if ((target && target !== '_self') || anchor.hasAttribute('download')) return false;
+
+        const destination = new URL(anchor.href, window.location.href);
+        const isHttp = destination.protocol === 'http:' || destination.protocol === 'https:';
+        if (!isHttp || destination.origin !== window.location.origin) return false;
+
+        const sameDocument =
+          destination.pathname === window.location.pathname &&
+          destination.search === window.location.search &&
+          destination.hash;
+
+        if (sameDocument || destination.href === window.location.href) return false;
+
+        return true;
+      };
+
+      document.addEventListener('click', (event) => {
+        if (
+          event.defaultPrevented ||
+          event.button !== 0 ||
+          event.metaKey ||
+          event.ctrlKey ||
+          event.shiftKey ||
+          event.altKey ||
+          !(event.target instanceof Element)
+        ) {
+          return;
+        }
+
+        const anchor = event.target.closest('a[href]');
+        if (!anchor || !shouldTransition(anchor)) return;
+
+        event.preventDefault();
+        setMenuOpen(false);
+        document.documentElement.classList.add('page-leaving');
+
+        window.setTimeout(() => {
+          window.location.href = anchor.href;
+        }, reducedMotionQuery.matches ? 0 : 340);
+      });
+
+      window.addEventListener('pageshow', finishPageEnter);
+      finishPageEnter();
+    </script> </body> </html>

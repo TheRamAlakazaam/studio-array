@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { workItems } from '../../data/site';
+
+const firstProject = workItems[0];
+const gridProjects = workItems.slice(1, 7);
+const finalProject = workItems[7] ?? workItems[workItems.length - 1];
+const getProjectImages = (item: (typeof workItems)[number]) => [item.image, ...item.gallery];
+const getProjectTags = (item: (typeof workItems)[number]) => [item.category, item.sector, item.year];
+---
+
+<BaseLayout
+  title="Work | Array Studio"
+  description="Explore Array Studio portfolio work across campaign strategy, brand content systems, and short-form video."
+>
+  <main>
+    <section class="page-hero work-hero" aria-labelledby="work-title">
+      <p class="eyebrow">Work</p>
+      <h1 id="work-title">Explore defining moments</h1>
+    </section>
+
+    <section class="work-showcase" aria-label="Portfolio projects">
+      <a class="showcase-project featured" href={`/work/${firstProject.slug}/`} data-reveal>
+        <div class="showcase-media" aria-hidden="true">
+          {getProjectImages(firstProject).map((image) => <img src={image} alt="" loading="lazy" />)}
+        </div>
+        <div class="showcase-caption">
+          <h2>{firstProject.title}</h2>
+          <ul aria-label={`${firstProject.client} tags`}>
+            {getProjectTags(firstProject).map((tag) => <li>{tag}</li>)}
+          </ul>
+        </div>
+      </a>
+
+      <div class="showcase-grid">
+        {
+          gridProjects.map((item) => (
+            <a class="showcase-project" href={`/work/${item.slug}/`} data-reveal>
+              <div class="showcase-media" aria-hidden="true">
+                {getProjectImages(item).map((image) => <img src={image} alt="" loading="lazy" />)}
+              </div>
+              <div class="showcase-caption">
+                <h2>{item.title}</h2>
+                <ul aria-label={`${item.client} tags`}>
+                  {getProjectTags(item).map((tag) => <li>{tag}</li>)}
+                </ul>
+              </div>
+            </a>
+          ))
+        }
+      </div>
+
+      <a class="showcase-project featured" href={`/work/${finalProject.slug}/`} data-reveal>
+        <div class="showcase-media" aria-hidden="true">
+          {getProjectImages(finalProject).map((image) => <img src={image} alt="" loading="lazy" />)}
+        </div>
+        <div class="showcase-caption">
+          <h2>{finalProject.title}</h2>
+          <ul aria-label={`${finalProject.client} tags`}>
+            {getProjectTags(finalProject).map((tag) => <li>{tag}</li>)}
+          </ul>
+        </div>
+      </a>
+    </section>
+  </main>
+</BaseLayout>

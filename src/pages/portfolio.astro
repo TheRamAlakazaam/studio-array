@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Portfolio | Array Studio"
+  description="Array Studio portfolio has moved to the Work section."
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0; url=/work/" />
+    <link rel="canonical" href="/work/" />
+  </Fragment>
+  <main>
+    <section class="page-hero" aria-labelledby="portfolio-title">
+      <p class="eyebrow">Portfolio</p>
+      <h1 id="portfolio-title">Portfolio has moved to Work.</h1>
+      <p>
+        The newest Array Studio portfolio index now lives at /work, with case
+        studies organized around campaign, content, and video systems.
+      </p>
+      <div class="button-row">
+        <a class="button primary" href="/work/">Open Work</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

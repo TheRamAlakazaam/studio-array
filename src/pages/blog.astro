@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Blog | Array Studio"
+  description="Array Studio blog has moved to News."
+>
+  <Fragment slot="head">
+    <meta http-equiv="refresh" content="0; url=/news/" />
+    <link rel="canonical" href="/news/" />
+  </Fragment>
+  <main>
+    <section class="page-hero" aria-labelledby="blog-title">
+      <p class="eyebrow">Blog</p>
+      <h1 id="blog-title">Blog has moved to News.</h1>
+      <p>
+        The newest Array Studio articles now live in the News section.
+      </p>
+      <div class="button-row">
+        <a class="button primary" href="/news/">Open News</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

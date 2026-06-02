@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { emailUrl, instagramUrl, workItems } from '../data/site';
+
+const videoWork = workItems.find((item) => item.category === 'Video') ?? workItems[0];
+---
+
+<BaseLayout
+  title="Videos | Array Studio"
+  description="Watch Array Studio short-form video examples, reels, campaign cuts, and social-first edits."
+>
+  <main>
+    <section class="page-hero videos-hero" aria-labelledby="videos-title">
+      <p class="eyebrow">Videos</p>
+      <h1 id="videos-title">Short-form content shaped for movement.</h1>
+      <p>
+        Reels, product stories, social edits, and campaign cutdowns planned
+        around a clear first frame and a repeatable format.
+      </p>
+      <div class="button-row">
+        <a class="button primary" href={instagramUrl}>Open Instagram</a>
+        <a class="button secondary" href={emailUrl}>Plan a Series</a>
+      </div>
+    </section>
+
+    <section class="section media-feature" aria-labelledby="video-feature-title">
+      <img src={videoWork.image} alt="" loading="lazy" data-reveal />
+      <div data-reveal>
+        <p class="eyebrow">Video System</p>
+        <h2 id="video-feature-title">{videoWork.title}</h2>
+        <p>{videoWork.summary}</p>
+        <a class="text-link" href={`/work/${videoWork.slug}/`}>View the case study</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

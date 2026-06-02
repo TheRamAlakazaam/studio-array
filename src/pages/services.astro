@@ -1,0 +1,69 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { emailUrl, focusTags, methodology, services } from '../data/site';
+---
+
+<BaseLayout
+  title="Services | Array Studio"
+  description="Array Studio services include strategy, campaign direction, content production, rollout planning, and short-form video."
+>
+  <main>
+    <section class="page-hero services-hero" aria-labelledby="services-title">
+      <p class="eyebrow">Services</p>
+      <h1 id="services-title">A focused mix for campaigns that need to move.</h1>
+    </section>
+
+    <section class="section" aria-label="Services">
+      <div class="service-list large">
+        {
+          services.map((service, index) => (
+            <article class="service-row" data-reveal>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <div>
+                <h2>{service.title}</h2>
+                <p>{service.description}</p>
+              </div>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section methodology-section" aria-labelledby="methodology-title">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Methodology</p>
+        <h2 id="methodology-title">A clear path from first conversation to final rollout.</h2>
+      </div>
+
+      <div class="methodology-grid">
+        {
+          methodology.map((step, index) => (
+            <article class="method-step" data-reveal>
+              <span>{String(index + 1).padStart(2, '0')}</span>
+              <h3>{step.title}</h3>
+              <p>{step.description}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="section services-focus-band" aria-labelledby="services-focus-title">
+      <div>
+        <p class="eyebrow">Built For</p>
+        <h2 id="services-focus-title">Launches, campaigns, content, and video that need one connected plan.</h2>
+      </div>
+      <ul class="inline-tags spacious" aria-label="Project focus areas">
+        {focusTags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </section>
+
+    <section class="cta" aria-labelledby="services-cta">
+      <div>
+        <p class="eyebrow">Need the whole system?</p>
+        <h2 id="services-cta">Pair strategy, content, and rollout so the campaign feels connected.</h2>
+      </div>
+      <a class="button primary" href={emailUrl}>Start a Project</a>
+    </section>
+  </main>
+</BaseLayout>

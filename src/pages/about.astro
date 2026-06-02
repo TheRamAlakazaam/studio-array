@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { emailUrl, focusTags, services } from '../data/site';
+---
+
+<BaseLayout
+  title="About | Array Studio"
+  description="Learn about Array Studio, a marketing agency focused on campaign systems, content direction, and social-first rollout."
+>
+  <main>
+    <section class="page-hero about-intro" aria-labelledby="about-title">
+      <p class="eyebrow">Our Focus</p>
+      <h1 id="about-title">Array Studio helps brands show up with clarity, consistency, and momentum.</h1>
+    </section>
+
+    <section class="section about-focus-grid" aria-label="Focus areas">
+      {
+        services.map((service, index) => (
+          <article class="focus-card" data-reveal>
+            <span>{String(index + 1).padStart(2, '0')}</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="section about-tags" aria-labelledby="about-tags-title">
+      <div>
+        <p class="eyebrow">Built For</p>
+        <h2 id="about-tags-title">Launches, places, products, and programs with something to prove.</h2>
+      </div>
+      <ul class="inline-tags spacious" aria-label="Project focus areas">
+        {focusTags.map((tag) => <li>{tag}</li>)}
+      </ul>
+    </section>
+
+    <section class="cta" aria-labelledby="about-cta">
+      <div>
+        <p class="eyebrow">Start with the moment</p>
+        <h2 id="about-cta">We will help turn it into a campaign people can follow.</h2>
+      </div>
+      <a class="button primary" href={emailUrl}>Start a Project</a>
+    </section>
+  </main>
+</BaseLayout>

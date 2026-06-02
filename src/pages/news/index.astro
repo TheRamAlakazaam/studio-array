@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { newsItems } from '../../data/site';
+
+const [latestNews, ...otherNews] = newsItems;
+const supportingNews = otherNews;
+---
+
+<BaseLayout
+  title="News | Array Studio"
+  description="Read Array Studio notes on launch strategy, social content, short-form video, and campaign systems."
+>
+  <main>
+    <section class="page-hero news-hero" aria-labelledby="news-title">
+      <p class="eyebrow">News</p>
+      <h1 id="news-title">Notes on launches, content, and attention.</h1>
+    </section>
+
+    <section class="section news-section" aria-label="News articles">
+      <div class="news-toolbar" data-reveal>
+        <label class="news-search" aria-label="Search news">
+          <svg aria-hidden="true" viewBox="0 0 24 24">
+            <path
+              d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"
+              fill="none"
+              stroke="currentColor"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+            />
+          </svg>
+          <input type="search" placeholder="Search" autocomplete="off" data-news-search />
+        </label>
+      </div>
+
+      <div class="news-feature-layout">
+        {
+          latestNews && (
+            <a
+              class="news-lead-card"
+              href={`/news/${latestNews.slug}/`}
+              data-news-card
+              data-news-search-text={`${latestNews.title} ${latestNews.dek} ${latestNews.category} ${latestNews.date}`}
+              data-reveal
+            >
+              <img src={latestNews.image} alt="" loading="eager" />
+              <div>
+                <div class="blog-card-meta">
+                  <span>{latestNews.category}</span>
+                  <span>{latestNews.date}</span>
+                </div>
+                <h2>{latestNews.title}</h2>
+                <p>{latestNews.dek}</p>
+              </div>
+            </a>
+          )
+        }
+
+        <div class="news-secondary-grid">
+          {
+            supportingNews.map((item) => (
+              <a
+                class="blog-card"
+                href={`/news/${item.slug}/`}
+                data-news-card
+                data-news-search-text={`${item.title} ${item.dek} ${item.category} ${item.date}`}
+                data-reveal
+              >
+                <img src={item.image} alt="" loading="lazy" />
+                <div>
+                  <div class="blog-card-meta">
+                    <span>{item.category}</span>
+                    <span>{item.date}</span>
+                  </div>
+                  <h2>{item.title}</h2>
+                  <p>{item.dek}</p>
+                </div>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <script is:inline>
+      const newsSearch = document.querySelector('[data-news-search]');
+      const newsCards = Array.from(document.querySelectorAll('[data-news-card]'));
+
+      newsSearch?.addEventListener('input', () => {
+        const query = newsSearch.value.trim().toLowerCase();
+
+        newsCards.forEach((card) => {
+          const searchText = card.getAttribute('data-news-search-text')?.toLowerCase() || '';
+          card.hidden = Boolean(query) && !searchText.includes(query);
+        });
+      });
+    </script>
+  </main>
+</BaseLayout>

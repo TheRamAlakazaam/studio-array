@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { emailUrl } from '../data/site';
+---
+
+<BaseLayout
+  title="Privacy | Array Studio"
+  description="Array Studio privacy note."
+>
+  <main>
+    <section class="page-hero" aria-labelledby="privacy-title">
+      <p class="eyebrow">Privacy</p>
+      <h1 id="privacy-title">Simple privacy note.</h1>
+      <p>
+        Array Studio only uses the information you send to respond to your
+        inquiry, review project fit, or keep track of collaborator submissions.
+      </p>
+      <div class="button-row">
+        <a class="button primary" href={emailUrl}>Contact the Studio</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? 'YOUR_ACCESS_KEY_HERE';
+---
+
+<BaseLayout
+  title="Contact | Array Studio"
+  description="Contact Array Studio for campaign strategy, brand content, social video, and portfolio-ready creative."
+>
+  <main>
+    <section class="page-hero contact-hero" aria-labelledby="contact-title">
+      <p class="eyebrow">Contact</p>
+      <h1 id="contact-title">Start a project.</h1>
+    </section>
+
+    <section class="section contact-section" aria-label="Contact form">
+      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-reveal>
+        <input type="hidden" name="access_key" value={web3FormsAccessKey} />
+        <input type="hidden" name="subject" value="New Array Studio project inquiry" />
+        <input class="form-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        <label>
+          <span>Name</span>
+          <input name="name" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Description</span>
+          <textarea name="description" rows="6" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button class="button primary" type="submit">Send</button>
+        </div>
+      </form>
+    </section>
+  </main>
+</BaseLayout>
