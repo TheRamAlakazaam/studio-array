@@ -1,4 +1,5 @@
 ---
+import OptimizedImage from '../../components/OptimizedImage.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { newsItems } from '../../data/site';
 
@@ -12,8 +13,8 @@ const supportingNews = otherNews;
 >
   <main>
     <section class="page-hero news-hero" aria-labelledby="news-title">
-      <p class="eyebrow">News</p>
-      <h1 id="news-title">Notes on launches, content, and attention.</h1>
+      <p class="eyebrow">Read all about it</p>
+      <h1 id="news-title">Check out our impact</h1>
     </section>
 
     <section class="section news-section" aria-label="News articles">
@@ -43,7 +44,15 @@ const supportingNews = otherNews;
               data-news-search-text={`${latestNews.title} ${latestNews.dek} ${latestNews.category} ${latestNews.date}`}
               data-reveal
             >
-              <img src={latestNews.image} alt="" loading="eager" />
+              <OptimizedImage
+                src={latestNews.image}
+                alt=""
+                loading="eager"
+                fetchpriority="high"
+                sizes="(min-width: 1080px) 1240px, 100vw"
+                widths={[640, 960, 1280, 1600]}
+                quality={64}
+              />
               <div>
                 <div class="blog-card-meta">
                   <span>{latestNews.category}</span>
@@ -66,7 +75,12 @@ const supportingNews = otherNews;
                 data-news-search-text={`${item.title} ${item.dek} ${item.category} ${item.date}`}
                 data-reveal
               >
-                <img src={item.image} alt="" loading="lazy" />
+                <OptimizedImage
+                  src={item.image}
+                  alt=""
+                  loading="lazy"
+                  sizes="(min-width: 1080px) 33vw, (min-width: 680px) 50vw, 100vw"
+                />
                 <div>
                   <div class="blog-card-meta">
                     <span>{item.category}</span>

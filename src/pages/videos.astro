@@ -1,4 +1,5 @@
 ---
+import OptimizedImage from '../components/OptimizedImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { emailUrl, instagramUrl, workItems } from '../data/site';
 
@@ -24,7 +25,14 @@ const videoWork = workItems.find((item) => item.category === 'Video') ?? workIte
     </section>
 
     <section class="section media-feature" aria-labelledby="video-feature-title">
-      <img src={videoWork.image} alt="" loading="lazy" data-reveal />
+      <OptimizedImage
+        src={videoWork.image}
+        alt=""
+        loading="lazy"
+        data-reveal
+        sizes="(min-width: 1080px) 52vw, 100vw"
+        widths={[480, 720, 960, 1280, 1600]}
+      />
       <div data-reveal>
         <p class="eyebrow">Video System</p>
         <h2 id="video-feature-title">{videoWork.title}</h2>

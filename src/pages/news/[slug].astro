@@ -1,4 +1,5 @@
 ---
+import OptimizedImage from '../../components/OptimizedImage.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { newsItems } from '../../data/site';
 
@@ -27,7 +28,16 @@ const related = newsItems.filter((news) => news.slug !== item.slug).slice(0, 3);
           <p>{item.dek}</p>
           <span>{item.date}</span>
         </div>
-        <img src={item.image} alt="" data-reveal />
+        <OptimizedImage
+          src={item.image}
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          sizes="(min-width: 1080px) 48vw, 100vw"
+          widths={[640, 960, 1280, 1600]}
+          quality={64}
+          data-reveal
+        />
       </section>
 
       <section class="article-body">
@@ -47,7 +57,7 @@ const related = newsItems.filter((news) => news.slug !== item.slug).slice(0, 3);
         {
           related.map((news) => (
             <a class="news-card" href={`/news/${news.slug}/`} data-reveal>
-              <img src={news.image} alt="" loading="lazy" />
+              <OptimizedImage src={news.image} alt="" loading="lazy" />
               <div>
                 <p class="eyebrow">{news.category}</p>
                 <h3>{news.title}</h3>

@@ -1,4 +1,5 @@
 ---
+import OptimizedImage from '../../components/OptimizedImage.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { emailUrl, workItems } from '../../data/site';
 
@@ -19,7 +20,16 @@ const related = workItems.filter((work) => work.slug !== item.slug).slice(0, 2);
 >
   <main>
     <section class="case-hero" aria-labelledby="case-title">
-      <img class="case-hero-media" src={item.image} alt="" />
+      <OptimizedImage
+        class="case-hero-media"
+        src={item.image}
+        alt=""
+        loading="eager"
+        fetchpriority="high"
+        sizes="100vw"
+        widths={[640, 960, 1280, 1600]}
+        quality={64}
+      />
       <div class="case-hero-copy" data-reveal>
         <a class="text-link reverse" href="/work/">Back to Work</a>
         <p class="eyebrow">{item.client}</p>
@@ -65,8 +75,24 @@ const related = workItems.filter((work) => work.slug !== item.slug).slice(0, 2);
     </section>
 
     <section class="media-band" aria-label="Project imagery">
-      <img src={item.gallery[0]} alt="" loading="lazy" data-reveal />
-      <img src={item.gallery[1]} alt="" loading="lazy" data-reveal />
+      <OptimizedImage
+        src={item.gallery[0]}
+        alt=""
+        loading="lazy"
+        data-reveal
+        data-parallax="0.08"
+        sizes="(min-width: 1080px) 60vw, 100vw"
+        widths={[480, 720, 960, 1280, 1600]}
+      />
+      <OptimizedImage
+        src={item.gallery[1]}
+        alt=""
+        loading="lazy"
+        data-reveal
+        data-parallax="0.12"
+        sizes="(min-width: 1080px) 40vw, 100vw"
+        widths={[480, 720, 960, 1280]}
+      />
     </section>
 
     <section class="case-section split" aria-labelledby="approach-title">
@@ -100,7 +126,7 @@ const related = workItems.filter((work) => work.slug !== item.slug).slice(0, 2);
         {
           related.map((work) => (
             <a class="work-tile" href={`/work/${work.slug}/`} data-reveal>
-              <img src={work.image} alt="" loading="lazy" />
+              <OptimizedImage src={work.image} alt="" loading="lazy" sizes="(min-width: 1080px) 50vw, 100vw" />
               <div>
                 <span class="tile-number">{work.number}</span>
                 <p class="eyebrow">{work.category}</p>

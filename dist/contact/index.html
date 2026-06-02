@@ -1,8 +1,9 @@
 <!DOCTYPE html><html lang="en"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="description" content="Contact Array Studio for campaign strategy, brand content, social video, and portfolio-ready creative."><title>Contact | Array Studio</title><link rel="icon" href="/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500..800&family=Space+Grotesk:wght@400..700&display=swap" rel="stylesheet"><script>
       document.documentElement.classList.add('page-entering');
-    </script><link rel="stylesheet" href="/_astro/BaseLayout.CJ9E14-6.css"></head> <body> <header class="site-header"> <a class="brand" href="/" aria-label="Array Studio home"> <span class="brand-wordmark">Array Studio</span> </a> <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle>
+    </script><link rel="stylesheet" href="/_astro/BaseLayout.C-jU8Esm.css"></head> <body> <header class="site-header"> <a class="brand" href="/" aria-label="Array Studio home"> <img class="brand-logo" src="/favicon.svg" alt="Array Studio"> </a> <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false" data-menu-toggle>
 Menu
-</button> <nav class="site-nav" id="primary-menu" aria-label="Primary navigation" data-site-nav> <a href="/work/"> Work </a><a href="/about/"> About </a><a href="/news/"> News </a><a href="/services/"> Services </a><a href="/contact/" aria-current="page" class="active"> Contact </a> </nav> </header> <div class="page-transition" aria-hidden="true"> <span></span> </div>  <main> <section class="page-hero contact-hero" aria-labelledby="contact-title"> <p class="eyebrow">Contact</p> <h1 id="contact-title">Start a project.</h1> </section> <section class="section contact-section" aria-label="Contact form"> <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-reveal> <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE"> <input type="hidden" name="subject" value="New Array Studio project inquiry"> <input class="form-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"> <label> <span>Name</span> <input name="name" type="text" autocomplete="name" required> </label> <label> <span>Email</span> <input name="email" type="email" autocomplete="email" required> </label> <label> <span>Description</span> <textarea name="description" rows="6" required></textarea> </label> <div class="form-actions"> <button class="button primary" type="submit">Send</button> </div> </form> </section> </main>  <footer class="site-footer"> <div class="footer-inner"> <div class="footer-brand"> <a class="footer-logo" href="/">Array Studio</a> <p>Campaign strategy, brand content, and short-form video.</p> </div> <nav class="footer-nav" aria-label="Footer navigation"> <a href="/work/">Work</a><a href="/about/">About</a><a href="/news/">News</a><a href="/services/">Services</a><a href="/contact/">Contact</a> </nav> <div class="footer-meta"> <nav class="footer-social" aria-label="Social links"> <a href="https://www.instagram.com/wearearraystudio/">Instagram</a><a href="https://www.linkedin.com/company/wearearraystudio/">LinkedIn</a><a href="https://www.youtube.com/@wearearraystudio">YouTube</a><a href="/privacy/">Privacy</a> </nav> <p>&copy; 2026 Array Studio.</p> </div> </div> </footer> <script>
+</button> <nav class="site-nav" id="primary-menu" aria-label="Primary navigation" data-site-nav> <a href="/work/"> Work </a><a href="/about/"> About </a><a href="/news/"> News </a><a href="/services/"> Services </a><a href="/contact/" aria-current="page" class="active"> Contact </a> </nav> </header> <div class="page-transition" aria-hidden="true"> <span></span> </div>  <main> <section class="page-hero contact-hero" aria-labelledby="contact-title"> <p class="eyebrow">Send us a note</p> <h1 id="contact-title">We&rsquo;re ready</h1> </section> <section class="section contact-section" aria-label="Contact form"> <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-reveal> <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE"> <input type="hidden" name="subject" value="New Array Studio project inquiry"> <input class="form-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"> <label> <span>Name</span> <input name="name" type="text" autocomplete="name" required> </label> <label> <span>Email</span> <input name="email" type="email" autocomplete="email" required> </label> <label> <span>Description</span> <textarea name="description" rows="6" required></textarea> </label> <div class="form-actions"> <button class="button primary" type="submit">Send</button> </div> </form> </section> </main>  <footer class="site-footer"> <div class="footer-inner"> <div class="footer-brand"> <a class="footer-logo" href="/" aria-label="Array Studio home"> <img class="footer-logo-img" src="/favicon.svg" alt="Array Studio"> </a> <p>Campaign strategy, brand content, and short-form video.</p> </div> <nav class="footer-nav" aria-label="Footer navigation"> <a href="/work/">Work</a><a href="/about/">About</a><a href="/news/">News</a><a href="/services/">Services</a><a href="/contact/">Contact</a> </nav> <div class="footer-meta"> <nav class="footer-social" aria-label="Social links"> <a href="https://www.instagram.com/wearearraystudio/">Instagram</a><a href="https://www.linkedin.com/company/wearearraystudio/">LinkedIn</a><a href="https://www.youtube.com/@wearearraystudio">YouTube</a><a href="/privacy/">Privacy</a> </nav> <p>&copy; 2026 Array Studio.</p> </div> </div> </footer> <script>
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       const tiltItems = document.querySelectorAll('[data-tilt]');
 
       tiltItems.forEach((item) => {
@@ -24,6 +25,19 @@ Menu
       });
 
       const revealItems = document.querySelectorAll('[data-reveal]');
+      const revealGroups = document.querySelectorAll(
+        '.about-focus-grid, .featured-work, .methodology-grid, .news-preview, .news-secondary-grid, .service-list, .showcase-grid',
+      );
+
+      document.documentElement.classList.add('reveal-ready');
+
+      revealGroups.forEach((group) => {
+        const groupItems = Array.from(group.querySelectorAll('[data-reveal]'));
+
+        groupItems.forEach((item, index) => {
+          item.style.setProperty('--reveal-delay', `${Math.min(index * 80, 280)}ms`);
+        });
+      });
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -35,7 +49,10 @@ Menu
               }
             });
           },
-          { threshold: 0.16 },
+          {
+            rootMargin: '0px 0px -8% 0px',
+            threshold: 0.14,
+          },
         );
 
         revealItems.forEach((item) => observer.observe(item));
@@ -47,10 +64,44 @@ Menu
       const menuToggle = document.querySelector('[data-menu-toggle]');
       const siteNav = document.querySelector('[data-site-nav]');
       const mobileMenuQuery = window.matchMedia('(max-width: 760px)');
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]'));
       let headerTicking = false;
+      let parallaxTicking = false;
       const headerHideOffset = 120;
       const headerRevealOffset = 24;
+
+      const updateParallax = () => {
+        if (reducedMotionQuery.matches) {
+          parallaxTicking = false;
+          return;
+        }
+
+        const viewportHeight = window.innerHeight || 1;
+
+        parallaxItems.forEach((item) => {
+          const strength = Number(item.getAttribute('data-parallax')) || 0.16;
+          const bounds = item.getBoundingClientRect();
+          const distanceFromCenter = bounds.top + bounds.height / 2 - viewportHeight / 2;
+          const offset = Math.max(-96, Math.min(96, -distanceFromCenter * strength));
+
+          item.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+        });
+
+        parallaxTicking = false;
+      };
+
+      const requestParallax = () => {
+        if (!parallaxTicking) {
+          window.requestAnimationFrame(updateParallax);
+          parallaxTicking = true;
+        }
+      };
+
+      if (parallaxItems.length) {
+        updateParallax();
+        window.addEventListener('scroll', requestParallax, { passive: true });
+        window.addEventListener('resize', requestParallax);
+      }
 
       const setMenuOpen = (isOpen) => {
         siteHeader?.classList.toggle('menu-open', isOpen);
@@ -96,6 +147,7 @@ Menu
 
       const updateHeader = () => {
         const currentScrollY = window.scrollY;
+        siteHeader?.classList.toggle('is-scrolled', currentScrollY > 8);
 
         if (siteHeader?.classList.contains('menu-open')) {
           siteHeader.classList.remove('is-hidden');

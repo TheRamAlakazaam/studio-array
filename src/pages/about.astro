@@ -1,6 +1,9 @@
 ---
+import OptimizedImage from '../components/OptimizedImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { emailUrl, focusTags, services } from '../data/site';
+import { emailUrl, focusTags, placeholderImages, services } from '../data/site';
+
+const aboutParallaxImage = placeholderImages[12];
 ---
 
 <BaseLayout
@@ -9,8 +12,26 @@ import { emailUrl, focusTags, services } from '../data/site';
 >
   <main>
     <section class="page-hero about-intro" aria-labelledby="about-title">
-      <p class="eyebrow">Our Focus</p>
-      <h1 id="about-title">Array Studio helps brands show up with clarity, consistency, and momentum.</h1>
+      <p class="eyebrow">Our focus</p>
+      <h1 id="about-title">This is what we stand for</h1>
+    </section>
+
+    <section class="parallax-band compact align-right" aria-labelledby="about-parallax-title">
+      <OptimizedImage
+        class="parallax-media"
+        src={aboutParallaxImage}
+        alt=""
+        loading="lazy"
+        data-parallax="0.14"
+        sizes="100vw"
+        widths={[640, 960, 1280, 1600]}
+        quality={64}
+      />
+      <div class="parallax-copy" data-reveal="right">
+        <p class="eyebrow">Built with intention</p>
+        <h2 id="about-parallax-title">A sharper point of view for the moments people actually see.</h2>
+        <p>Every piece should carry the same signal, from the first asset to the final rollout.</p>
+      </div>
     </section>
 
     <section class="section about-focus-grid" aria-label="Focus areas">

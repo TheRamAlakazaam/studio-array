@@ -1,9 +1,13 @@
 ---
+import { getImage } from 'astro:assets';
+import OptimizedImage from '../components/OptimizedImage.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { emailUrl, newsItems, services, workItems } from '../data/site';
+import { emailUrl, homepageVideo, newsItems, placeholderImages, services, workItems } from '../data/site';
 
 const featuredWork = workItems.slice(0, 3);
 const featuredNews = newsItems.slice(0, 3);
+const homeParallaxImage = placeholderImages[9];
+const heroPoster = await getImage({ src: homepageVideo.poster, width: 1400, format: 'webp', quality: 62 });
 ---
 
 <BaseLayout>
@@ -11,15 +15,33 @@ const featuredNews = newsItems.slice(0, 3);
     <section class="home-hero" aria-label="Featured Array Studio video reel">
       <video
         class="home-hero-media"
-        poster="/images/array-studio-video.png"
+        poster={heroPoster.src}
         autoplay
         muted
         loop
         playsinline
         preload="metadata"
       >
-        <source src="/videos/array-studio-reel.mp4" type="video/mp4" />
+        <source src={homepageVideo.src} />
       </video>
+    </section>
+
+    <section class="parallax-band" aria-labelledby="home-parallax-title">
+      <OptimizedImage
+        class="parallax-media"
+        src={homeParallaxImage}
+        alt=""
+        loading="lazy"
+        data-parallax="0.18"
+        sizes="100vw"
+        widths={[640, 960, 1280, 1600]}
+        quality={64}
+      />
+      <div class="parallax-copy" data-reveal="left">
+        <p class="eyebrow">Array in motion</p>
+        <h2 id="home-parallax-title">Motion, message, and moments working as one.</h2>
+        <p>Campaign systems shaped to feel alive wherever people meet them.</p>
+      </div>
     </section>
 
     <section class="section work-featured" aria-labelledby="work-title">
@@ -32,7 +54,7 @@ const featuredNews = newsItems.slice(0, 3);
         {
           featuredWork.map((item) => (
             <a class="work-tile" href={`/work/${item.slug}/`} data-reveal>
-              <img src={item.image} alt="" loading="lazy" />
+              <OptimizedImage src={item.image} alt="" loading="lazy" />
               <div>
                 <p class="eyebrow">{item.category}</p>
                 <h3>{item.client}</h3>
@@ -74,7 +96,7 @@ const featuredNews = newsItems.slice(0, 3);
         {
           featuredNews.map((item) => (
             <a class="news-card" href={`/news/${item.slug}/`} data-reveal>
-              <img src={item.image} alt="" loading="lazy" />
+              <OptimizedImage src={item.image} alt="" loading="lazy" />
               <div>
                 <p class="eyebrow">{item.category}</p>
                 <h3>{item.title}</h3>

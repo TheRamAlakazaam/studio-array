@@ -1,6 +1,22 @@
+import { placeholderImages } from './media';
+
 export const instagramUrl = 'https://www.instagram.com/wearearraystudio/';
 export const emailAddress = 'hello@studio-array.com';
 export const emailUrl = `mailto:${emailAddress}?subject=Array%20Studio%20project%20inquiry`;
+
+export { placeholderImages } from './media';
+
+const getPlaceholderImage = (index: number) => placeholderImages[index % placeholderImages.length];
+const getPlaceholderGallery = (startIndex: number) => [
+  getPlaceholderImage(startIndex),
+  getPlaceholderImage(startIndex + 1),
+  getPlaceholderImage(startIndex + 2),
+];
+
+export const homepageVideo = {
+  src: '/images/Video%20May%2021%202026,%2012%2049%2008%20AM.mov',
+  poster: getPlaceholderImage(0),
+} as const;
 
 export const socialLinks = [
   { label: 'Instagram', href: instagramUrl },
@@ -83,12 +99,8 @@ export const workItems = [
     region: 'United States',
     capability: 'Strategy / Creative / Rollout',
     year: '2026',
-    image: '/images/array-studio-hero.png',
-    gallery: [
-      '/images/array-studio-campaign.png',
-      '/images/array-studio-video.png',
-      '/images/array-studio-brand.png',
-    ],
+    image: getPlaceholderImage(0),
+    gallery: getPlaceholderGallery(1),
     summary:
       'A launch framework for brands that need every post, shoot, and handoff to feel like one coordinated public story.',
     challenge:
@@ -110,12 +122,8 @@ export const workItems = [
     region: 'North America',
     capability: 'Art Direction / Photography / Messaging',
     year: '2026',
-    image: '/images/array-studio-brand.png',
-    gallery: [
-      '/images/array-studio-hero.png',
-      '/images/array-studio-campaign.png',
-      '/images/array-studio-video.png',
-    ],
+    image: getPlaceholderImage(4),
+    gallery: getPlaceholderGallery(5),
     summary:
       'A brand content toolkit for teams that need posts, decks, edits, and campaign materials to feel connected at a glance.',
     challenge:
@@ -137,12 +145,8 @@ export const workItems = [
     region: 'Global',
     capability: 'Concept / Production / Edit',
     year: '2026',
-    image: '/images/array-studio-video.png',
-    gallery: [
-      '/images/array-studio-brand.png',
-      '/images/array-studio-campaign.png',
-      '/images/array-studio-hero.png',
-    ],
+    image: getPlaceholderImage(8),
+    gallery: getPlaceholderGallery(9),
     summary:
       'A modular video series built around product clarity, tactile detail, and platform-native pacing.',
     challenge:
@@ -164,12 +168,8 @@ export const workItems = [
     region: 'United States',
     capability: 'Messaging / Format Design / Edit',
     year: '2026',
-    image: '/images/array-studio-campaign.png',
-    gallery: [
-      '/images/array-studio-hero.png',
-      '/images/array-studio-brand.png',
-      '/images/array-studio-video.png',
-    ],
+    image: getPlaceholderImage(12),
+    gallery: getPlaceholderGallery(13),
     summary:
       'A repeatable content series built around founder perspective, product proof, and platform-native pacing.',
     challenge:
@@ -191,12 +191,8 @@ export const workItems = [
     region: 'North America',
     capability: 'Campaign / Content / Rollout',
     year: '2026',
-    image: '/images/array-studio-brand.png',
-    gallery: [
-      '/images/array-studio-video.png',
-      '/images/array-studio-campaign.png',
-      '/images/array-studio-hero.png',
-    ],
+    image: getPlaceholderImage(16),
+    gallery: getPlaceholderGallery(17),
     summary:
       'A campaign language for a public-facing place that needed atmosphere, proof, and a rhythm people could follow.',
     challenge:
@@ -218,12 +214,8 @@ export const workItems = [
     region: 'Global',
     capability: 'Creative Direction / Social / Video',
     year: '2026',
-    image: '/images/array-studio-video.png',
-    gallery: [
-      '/images/array-studio-campaign.png',
-      '/images/array-studio-brand.png',
-      '/images/array-studio-hero.png',
-    ],
+    image: getPlaceholderImage(2),
+    gallery: getPlaceholderGallery(3),
     summary:
       'A social-first drop system with teaser assets, product clarity, short-form video, and post-launch proof.',
     challenge:
@@ -245,12 +237,8 @@ export const workItems = [
     region: 'United States',
     capability: 'Strategy / Story / Toolkit',
     year: '2025',
-    image: '/images/array-studio-hero.png',
-    gallery: [
-      '/images/array-studio-brand.png',
-      '/images/array-studio-video.png',
-      '/images/array-studio-campaign.png',
-    ],
+    image: getPlaceholderImage(6),
+    gallery: getPlaceholderGallery(7),
     summary:
       'A communications toolkit for a community program with clear messaging, reusable proof points, and social assets.',
     challenge:
@@ -272,12 +260,8 @@ export const workItems = [
     region: 'Global',
     capability: 'Editorial / Design / Social',
     year: '2025',
-    image: '/images/array-studio-campaign.png',
-    gallery: [
-      '/images/array-studio-video.png',
-      '/images/array-studio-hero.png',
-      '/images/array-studio-brand.png',
-    ],
+    image: getPlaceholderImage(10),
+    gallery: getPlaceholderGallery(11),
     summary:
       'A social publishing system for a brand that needed rhythm, recognition, and enough flexibility for daily use.',
     challenge:
@@ -299,7 +283,7 @@ export const newsItems = [
     dek:
       'A strong campaign is not a single announcement. It is a set of repeatable moves that keep the audience oriented from tease to recap.',
     date: 'May 2026',
-    image: '/images/array-studio-campaign.png',
+    image: getPlaceholderImage(14),
     body: [
       'The brands that feel clearest in public usually have a system behind the scenes. They know what the audience needs to understand first, what should repeat, and which formats can carry the story without making every post feel identical.',
       'A launch system gives teams a way to move quickly without reinventing the campaign every morning. It turns strategy into a usable set of decisions: hooks, captions, image rules, video formats, and sequencing.',
@@ -313,7 +297,7 @@ export const newsItems = [
     dek:
       'Short-form video works harder when the opening frame is treated as strategy, not decoration.',
     date: 'April 2026',
-    image: '/images/array-studio-video.png',
+    image: getPlaceholderImage(15),
     body: [
       'The first second tells the audience whether to stay. That does not mean every video needs a gimmick. It means the opening frame should have a job: show the product, introduce tension, create motion, or make the viewer curious enough to continue.',
       'When that decision happens early, production gets sharper. Shot lists become more useful, edits have more direction, and captions stop carrying the whole burden.',
@@ -327,7 +311,7 @@ export const newsItems = [
     dek:
       'Consistency is not sameness. It is the quiet discipline that makes a small content library feel like a full campaign.',
     date: 'March 2026',
-    image: '/images/array-studio-brand.png',
+    image: getPlaceholderImage(16),
     body: [
       'Audiences notice when a brand feels organized. They may not name the color logic, framing rules, or caption structure, but they feel the difference between scattered posts and a point of view.',
       'Connected content comes from deciding what should repeat before production starts. That can be as simple as a crop rule, a recurring visual cue, or a shared message structure.',
@@ -341,7 +325,7 @@ export const newsItems = [
     dek:
       'The strongest rollouts plan for the weeks after the announcement, when the audience is ready for proof, texture, and repetition.',
     date: 'February 2026',
-    image: '/images/array-studio-hero.png',
+    image: getPlaceholderImage(17),
     body: [
       'Launch day gets the attention, but the follow-through builds memory. Once the announcement is out, people need more ways into the story: use cases, proof points, creator clips, founder context, and recap moments.',
       'Planning those pieces early makes the campaign feel calm. The team is not scrambling for relevance because the next moves were already built into the system.',
@@ -355,7 +339,7 @@ export const newsItems = [
     dek:
       'A focused message, a tight asset library, and a repeatable publishing rhythm can make a lean team feel much larger.',
     date: 'January 2026',
-    image: '/images/array-studio-campaign.png',
+    image: getPlaceholderImage(3),
     body: [
       'Small teams do not need to mimic large content departments. They need a sharper operating system. The right system turns limited production time into a library of assets with multiple uses.',
       'That starts with prioritization. Which story matters most? Which formats can be repeated? Which channels deserve original thinking, and which can adapt from the core campaign?',
@@ -369,7 +353,7 @@ export const newsItems = [
     dek:
       'A social shoot works best when the formats, crops, captions, and platform behaviors shape production from the beginning.',
     date: 'December 2025',
-    image: '/images/array-studio-video.png',
+    image: getPlaceholderImage(4),
     body: [
       'A beautiful shoot can still underperform if it was never planned for the channels where it will live. Social production asks different questions: What happens vertically? Where can text sit? What moment loops well? Which detail sells the idea without explanation?',
       'When those questions are built into the shot list, the final library becomes far more useful. The same production day can support teasers, launch edits, stories, carousels, and recap pieces.',

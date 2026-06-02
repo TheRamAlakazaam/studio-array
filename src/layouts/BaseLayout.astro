@@ -40,7 +40,7 @@ const currentYear = new Date().getFullYear();
   <body>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Array Studio home">
-        <span class="brand-wordmark">Array Studio</span>
+        <img class="brand-logo" src="/favicon.svg" alt="Array Studio" />
       </a>
       <button
         class="menu-toggle"
@@ -76,7 +76,9 @@ const currentYear = new Date().getFullYear();
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-brand">
-          <a class="footer-logo" href="/">Array Studio</a>
+          <a class="footer-logo" href="/" aria-label="Array Studio home">
+            <img class="footer-logo-img" src="/favicon.svg" alt="Array Studio" />
+          </a>
           <p>Campaign strategy, brand content, and short-form video.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
@@ -100,6 +102,7 @@ const currentYear = new Date().getFullYear();
     </footer>
 
     <script is:inline>
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       const tiltItems = document.querySelectorAll('[data-tilt]');
 
       tiltItems.forEach((item) => {
@@ -121,6 +124,19 @@ const currentYear = new Date().getFullYear();
       });
 
       const revealItems = document.querySelectorAll('[data-reveal]');
+      const revealGroups = document.querySelectorAll(
+        '.about-focus-grid, .featured-work, .methodology-grid, .news-preview, .news-secondary-grid, .service-list, .showcase-grid',
+      );
+
+      document.documentElement.classList.add('reveal-ready');
+
+      revealGroups.forEach((group) => {
+        const groupItems = Array.from(group.querySelectorAll('[data-reveal]'));
+
+        groupItems.forEach((item, index) => {
+          item.style.setProperty('--reveal-delay', `${Math.min(index * 80, 280)}ms`);
+        });
+      });
 
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(
@@ -132,7 +148,10 @@ const currentYear = new Date().getFullYear();
               }
             });
           },
-          { threshold: 0.16 },
+          {
+            rootMargin: '0px 0px -8% 0px',
+            threshold: 0.14,
+          },
         );
 
         revealItems.forEach((item) => observer.observe(item));
@@ -144,10 +163,44 @@ const currentYear = new Date().getFullYear();
       const menuToggle = document.querySelector('[data-menu-toggle]');
       const siteNav = document.querySelector('[data-site-nav]');
       const mobileMenuQuery = window.matchMedia('(max-width: 760px)');
-      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const parallaxItems = Array.from(document.querySelectorAll('[data-parallax]'));
       let headerTicking = false;
+      let parallaxTicking = false;
       const headerHideOffset = 120;
       const headerRevealOffset = 24;
+
+      const updateParallax = () => {
+        if (reducedMotionQuery.matches) {
+          parallaxTicking = false;
+          return;
+        }
+
+        const viewportHeight = window.innerHeight || 1;
+
+        parallaxItems.forEach((item) => {
+          const strength = Number(item.getAttribute('data-parallax')) || 0.16;
+          const bounds = item.getBoundingClientRect();
+          const distanceFromCenter = bounds.top + bounds.height / 2 - viewportHeight / 2;
+          const offset = Math.max(-96, Math.min(96, -distanceFromCenter * strength));
+
+          item.style.setProperty('--parallax-y', `${offset.toFixed(1)}px`);
+        });
+
+        parallaxTicking = false;
+      };
+
+      const requestParallax = () => {
+        if (!parallaxTicking) {
+          window.requestAnimationFrame(updateParallax);
+          parallaxTicking = true;
+        }
+      };
+
+      if (parallaxItems.length) {
+        updateParallax();
+        window.addEventListener('scroll', requestParallax, { passive: true });
+        window.addEventListener('resize', requestParallax);
+      }
 
       const setMenuOpen = (isOpen) => {
         siteHeader?.classList.toggle('menu-open', isOpen);
@@ -193,6 +246,7 @@ const currentYear = new Date().getFullYear();
 
       const updateHeader = () => {
         const currentScrollY = window.scrollY;
+        siteHeader?.classList.toggle('is-scrolled', currentScrollY > 8);
 
         if (siteHeader?.classList.contains('menu-open')) {
           siteHeader.classList.remove('is-hidden');
