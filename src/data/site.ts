@@ -14,7 +14,8 @@ const getPlaceholderGallery = (startIndex: number) => [
 ];
 
 export const homepageVideo = {
-  src: '/images/Video%20May%2021%202026,%2012%2049%2008%20AM.mov',
+  src: '/images/home-hero.mp4',
+  type: 'video/mp4',
   poster: getPlaceholderImage(0),
 } as const;
 

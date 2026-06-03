@@ -22,7 +22,7 @@ const heroPoster = await getImage({ src: homepageVideo.poster, width: 1400, form
         playsinline
         preload="metadata"
       >
-        <source src={homepageVideo.src} />
+        <source src={homepageVideo.src} type={homepageVideo.type} />
       </video>
     </section>
 
