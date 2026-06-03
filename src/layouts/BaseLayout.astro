@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { navItems, socialLinks } from '../data/site';
+import { footerUtilityLinks, navItems, socialLinks } from '../data/site';
 
 interface Props {
   title?: string;
@@ -8,8 +8,8 @@ interface Props {
 }
 
 const {
-  title = 'Array Studio | Marketing agency for campaigns, content, and video',
-  description = 'Array Studio is a marketing agency creating brand strategy, campaign direction, social content, and short-form video.',
+  title = 'Array Studio | Brand, Design, Social, and Campaign Work',
+  description = 'Array Studio helps public programs, small businesses, and growing teams make their work easier to see, explain, and share.',
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
@@ -40,7 +40,7 @@ const currentYear = new Date().getFullYear();
   <body>
     <header class="site-header">
       <a class="brand" href="/" aria-label="Array Studio home">
-        <img class="brand-logo" src="/favicon.svg" alt="Array Studio" />
+        <img class="brand-logo" src="/images/ArrayStudio.svg" alt="Array Studio" />
       </a>
       <button
         class="menu-toggle"
@@ -77,9 +77,9 @@ const currentYear = new Date().getFullYear();
       <div class="footer-inner">
         <div class="footer-brand">
           <a class="footer-logo" href="/" aria-label="Array Studio home">
-            <img class="footer-logo-img" src="/favicon.svg" alt="Array Studio" />
+            <img class="footer-logo-img" src="/images/ArrayStudio.svg" alt="Array Studio" />
           </a>
-          <p>Campaign strategy, brand content, and short-form video.</p>
+          <p>Brand strategy, visual design, social media, and campaigns for public and commercial work.</p>
         </div>
         <nav class="footer-nav" aria-label="Footer navigation">
           {
@@ -96,7 +96,14 @@ const currentYear = new Date().getFullYear();
               ))
             }
           </nav>
-          <p>&copy; {currentYear} Array Studio.</p>
+          <div class="footer-legal">
+            <p>&copy; {currentYear} Array Studio.</p>
+            {
+              footerUtilityLinks.map((link) => (
+                <a href={link.href}>{link.label}</a>
+              ))
+            }
+          </div>
         </div>
       </div>
     </footer>

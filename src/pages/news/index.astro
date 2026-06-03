@@ -9,7 +9,7 @@ const supportingNews = otherNews;
 
 <BaseLayout
   title="News | Array Studio"
-  description="Read Array Studio notes on launch strategy, social content, short-form video, and campaign systems."
+  description="Read Array Studio notes on clearer brands, stronger social presence, public work, and campaign ideas."
 >
   <main>
     <section class="page-hero news-hero" aria-labelledby="news-title">
@@ -17,7 +17,7 @@ const supportingNews = otherNews;
       <h1 id="news-title">Check out our impact</h1>
     </section>
 
-    <section class="section news-section" aria-label="News articles">
+    <section class="work-showcase news-showcase" aria-label="News articles">
       <div class="news-toolbar" data-reveal>
         <label class="news-search" aria-label="Search news">
           <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -34,16 +34,16 @@ const supportingNews = otherNews;
         </label>
       </div>
 
-      <div class="news-feature-layout">
-        {
-          latestNews && (
-            <a
-              class="news-lead-card"
-              href={`/news/${latestNews.slug}/`}
-              data-news-card
-              data-news-search-text={`${latestNews.title} ${latestNews.dek} ${latestNews.category} ${latestNews.date}`}
-              data-reveal
-            >
+      {
+        latestNews && (
+          <a
+            class="showcase-project featured news-story-card"
+            href={`/news/${latestNews.slug}/`}
+            data-news-card
+            data-news-search-text={`${latestNews.title} ${latestNews.dek} ${latestNews.category} ${latestNews.date}`}
+            data-reveal
+          >
+            <div class="showcase-media" aria-hidden="true">
               <OptimizedImage
                 src={latestNews.image}
                 alt=""
@@ -53,46 +53,53 @@ const supportingNews = otherNews;
                 widths={[640, 960, 1280, 1600]}
                 quality={64}
               />
-              <div>
-                <div class="blog-card-meta">
-                  <span>{latestNews.category}</span>
-                  <span>{latestNews.date}</span>
-                </div>
+            </div>
+            <div class="showcase-caption">
+              <div class="showcase-caption-copy">
                 <h2>{latestNews.title}</h2>
                 <p>{latestNews.dek}</p>
               </div>
-            </a>
-          )
-        }
+              <ul aria-label={`${latestNews.title} tags`}>
+                <li>{latestNews.category}</li>
+                <li>{latestNews.date}</li>
+              </ul>
+            </div>
+          </a>
+        )
+      }
 
-        <div class="news-secondary-grid">
-          {
-            supportingNews.map((item) => (
-              <a
-                class="blog-card"
-                href={`/news/${item.slug}/`}
-                data-news-card
-                data-news-search-text={`${item.title} ${item.dek} ${item.category} ${item.date}`}
-                data-reveal
-              >
+      <div class="showcase-grid news-showcase-grid">
+        {
+          supportingNews.map((item) => (
+            <a
+              class="showcase-project news-story-card"
+              href={`/news/${item.slug}/`}
+              data-news-card
+              data-news-search-text={`${item.title} ${item.dek} ${item.category} ${item.date}`}
+              data-reveal
+            >
+              <div class="showcase-media" aria-hidden="true">
                 <OptimizedImage
                   src={item.image}
                   alt=""
                   loading="lazy"
-                  sizes="(min-width: 1080px) 33vw, (min-width: 680px) 50vw, 100vw"
+                  sizes="(min-width: 1080px) 50vw, 100vw"
+                  widths={[480, 720, 960, 1280, 1600]}
                 />
-                <div>
-                  <div class="blog-card-meta">
-                    <span>{item.category}</span>
-                    <span>{item.date}</span>
-                  </div>
+              </div>
+              <div class="showcase-caption">
+                <div class="showcase-caption-copy">
                   <h2>{item.title}</h2>
                   <p>{item.dek}</p>
                 </div>
-              </a>
-            ))
-          }
-        </div>
+                <ul aria-label={`${item.title} tags`}>
+                  <li>{item.category}</li>
+                  <li>{item.date}</li>
+                </ul>
+              </div>
+            </a>
+          ))
+        }
       </div>
     </section>
 

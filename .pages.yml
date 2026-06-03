@@ -1,0 +1,150 @@
+media:
+  input: public/images
+  output: /images
+  categories: [image, video]
+
+content:
+  - name: work
+    label: Work
+    type: collection
+    path: src/data/work
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [order, client, category, year]
+      primary: client
+      sort: [order, client, category]
+      search: [client, title, summary, category, sector]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Order
+        type: number
+        required: true
+        description: Lower numbers show first.
+        options:
+          min: 1
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9-]+$"
+          message: "Use lowercase letters, numbers, and hyphens only."
+        description: This controls the /work/... URL and should match the filename.
+      - name: client
+        label: Project name
+        type: string
+        required: true
+      - name: title
+        label: Project headline
+        type: string
+        required: true
+      - name: category
+        type: string
+        required: true
+      - name: sector
+        type: string
+        required: true
+      - name: region
+        type: string
+        required: true
+      - name: capability
+        label: Capabilities
+        type: string
+        required: true
+      - name: year
+        type: string
+        required: true
+      - name: imageIndex
+        label: Main image index
+        type: number
+        required: true
+        description: Uses the existing optimized image library. Current range is 0-17.
+        options:
+          min: 0
+          max: 17
+      - name: galleryStart
+        label: Gallery start index
+        type: number
+        required: true
+        description: Picks three consecutive images from the existing image library.
+        options:
+          min: 0
+          max: 17
+      - name: summary
+        type: text
+        required: true
+      - name: challenge
+        type: text
+        required: true
+      - name: approach
+        type: text
+        required: true
+      - name: outcome
+        type: text
+        required: true
+      - name: quote
+        type: text
+        required: false
+
+  - name: news
+    label: News
+    type: collection
+    path: src/data/news
+    format: json
+    filename: "{fields.slug}.json"
+    view:
+      fields: [order, title, category, date]
+      primary: title
+      sort: [order, date, title, category]
+      search: [title, dek, category, date]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: order
+        label: Order
+        type: number
+        required: true
+        description: Lower numbers show first.
+        options:
+          min: 1
+      - name: slug
+        label: URL slug
+        type: string
+        required: true
+        pattern:
+          regex: "^[a-z0-9-]+$"
+          message: "Use lowercase letters, numbers, and hyphens only."
+        description: This controls the /news/... URL and should match the filename.
+      - name: category
+        type: string
+        required: true
+      - name: title
+        type: string
+        required: true
+      - name: dek
+        label: Summary
+        type: text
+        required: true
+      - name: date
+        label: Display date
+        type: string
+        required: true
+        description: Example: May 2026.
+      - name: imageIndex
+        label: Image index
+        type: number
+        required: true
+        description: Uses the existing optimized image library. Current range is 0-17.
+        options:
+          min: 0
+          max: 17
+      - name: body
+        label: Article paragraphs
+        type: text
+        list: true
+        required: true

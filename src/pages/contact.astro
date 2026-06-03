@@ -1,12 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-
-const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? 'YOUR_ACCESS_KEY_HERE';
 ---
 
 <BaseLayout
   title="Contact | Array Studio"
-  description="Contact Array Studio for campaign strategy, brand content, social video, and portfolio-ready creative."
+  description="Contact Array Studio for brand strategy, visual design, social media, communications, and creative campaign projects."
 >
   <main>
     <section class="page-hero contact-hero" aria-labelledby="contact-title">
@@ -15,9 +13,8 @@ const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? 'YOUR_
     </section>
 
     <section class="section contact-section" aria-label="Contact form">
-      <form class="contact-form" action="https://api.web3forms.com/submit" method="POST" data-reveal>
-        <input type="hidden" name="access_key" value={web3FormsAccessKey} />
-        <input type="hidden" name="subject" value="New Array Studio project inquiry" />
+      <form class="contact-form" action="/api/contact" method="POST" data-reveal>
+        <p class="form-status" data-form-status hidden></p>
         <input class="form-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
         <label>
           <span>Name</span>
@@ -36,5 +33,21 @@ const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? 'YOUR_
         </div>
       </form>
     </section>
+
+    <script is:inline>
+      const formStatus = document.querySelector('[data-form-status]');
+      const params = new URLSearchParams(window.location.search);
+
+      if (formStatus && params.has('sent')) {
+        formStatus.hidden = false;
+        formStatus.textContent = 'Message sent. We will be in touch soon.';
+      }
+
+      if (formStatus && params.has('error')) {
+        formStatus.hidden = false;
+        formStatus.textContent = 'Something went wrong. Please email art.arraystudio@gmail.com directly.';
+        formStatus.dataset.state = 'error';
+      }
+    </script>
   </main>
 </BaseLayout>

@@ -21,27 +21,49 @@ const related = newsItems.filter((news) => news.slug !== item.slug).slice(0, 3);
   <main>
     <article>
       <section class="article-hero" aria-labelledby="article-title">
-        <div data-reveal>
-          <a class="text-link" href="/news/">Back to News</a>
-          <p class="eyebrow">{item.category}</p>
-          <h1 id="article-title">{item.title}</h1>
-          <p>{item.dek}</p>
-          <span>{item.date}</span>
-        </div>
         <OptimizedImage
+          class="article-hero-media"
           src={item.image}
           alt=""
           loading="eager"
           fetchpriority="high"
-          sizes="(min-width: 1080px) 48vw, 100vw"
+          sizes="100vw"
           widths={[640, 960, 1280, 1600]}
           quality={64}
-          data-reveal
         />
+        <a class="case-return article-return" href="/news/" aria-label="Back to News" title="Back to News">
+          <span aria-hidden="true">&larr;</span>
+        </a>
+        <div class="article-hero-copy" data-reveal>
+          <p class="eyebrow">{item.category} / {item.date}</p>
+          <h1 id="article-title">{item.title}</h1>
+        </div>
+      </section>
+
+      <section class="article-overview" aria-label="Article overview">
+        <div class="article-intro" data-reveal>
+          <p class="eyebrow">Field Note</p>
+          <h2>{item.dek}</h2>
+        </div>
+        <dl class="article-meta" data-reveal>
+          <div>
+            <dt>Category</dt>
+            <dd>{item.category}</dd>
+          </div>
+          <div>
+            <dt>Date</dt>
+            <dd>{item.date}</dd>
+          </div>
+        </dl>
       </section>
 
       <section class="article-body">
-        {item.body.map((paragraph) => <p data-reveal>{paragraph}</p>)}
+        <div class="article-body-head" data-reveal>
+          <p class="eyebrow">Notes</p>
+        </div>
+        <div class="article-body-copy">
+          {item.body.map((paragraph) => <p data-reveal>{paragraph}</p>)}
+        </div>
       </section>
     </article>
 
@@ -59,10 +81,12 @@ const related = newsItems.filter((news) => news.slug !== item.slug).slice(0, 3);
             <a class="news-card" href={`/news/${news.slug}/`} data-reveal>
               <OptimizedImage src={news.image} alt="" loading="lazy" />
               <div>
-                <p class="eyebrow">{news.category}</p>
+                <div class="content-card-meta">
+                  <span>{news.category}</span>
+                  <span>{news.date}</span>
+                </div>
                 <h3>{news.title}</h3>
                 <p>{news.dek}</p>
-                <span>{news.date}</span>
               </div>
             </a>
           ))

@@ -12,9 +12,15 @@ Dashboard settings:
 - Build output directory: `dist`
 - Node version: pinned by `.node-version`
 
-Set this Cloudflare Pages environment variable before deploying the contact form:
+The contact form is handled by a Cloudflare Pages Function at `/api/contact`.
+Set these Cloudflare Pages environment variables before deploying it:
 
-- `PUBLIC_WEB3FORMS_ACCESS_KEY`
+- `RESEND_API_KEY`
+- `CONTACT_FROM_EMAIL` (must be a verified Resend sender, for example `Array Studio <hello@studio-array.com>`)
+- `CONTACT_TO_EMAIL` (defaults to `art.arraystudio@gmail.com` if omitted)
+
+Web3Forms is not required. A browser-only static site still needs an email
+delivery service, so this project uses Resend from the Cloudflare Function.
 
 Local commands:
 

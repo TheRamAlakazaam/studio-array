@@ -4,20 +4,19 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { workItems } from '../../data/site';
 
 const firstProject = workItems[0];
-const gridProjects = workItems.slice(1, 7);
-const finalProject = workItems[7] ?? workItems[workItems.length - 1];
+const gridProjects = workItems.slice(1);
 const getProjectImages = (item: (typeof workItems)[number]) => [item.image, ...item.gallery];
 const getProjectTags = (item: (typeof workItems)[number]) => [item.category, item.sector, item.year];
 ---
 
 <BaseLayout
   title="Work | Array Studio"
-  description="Explore Array Studio portfolio work across campaign strategy, brand content systems, and short-form video."
+  description="Explore Array Studio work across brand, design, social, public programs, and campaign moments."
 >
   <main>
     <section class="page-hero work-hero" aria-labelledby="work-title">
-      <p class="eyebrow">We did this</p>
-      <h1 id="work-title">Explore the potential</h1>
+      <p class="eyebrow">Selected Work</p>
+      <h1 id="work-title">Check out our work</h1>
     </section>
 
     <section class="work-showcase" aria-label="Portfolio projects">
@@ -37,7 +36,10 @@ const getProjectTags = (item: (typeof workItems)[number]) => [item.category, ite
           }
         </div>
         <div class="showcase-caption">
-          <h2>{firstProject.title}</h2>
+          <div class="showcase-caption-copy">
+            <h2>{firstProject.client}</h2>
+            <p>{firstProject.title}</p>
+          </div>
           <ul aria-label={`${firstProject.client} tags`}>
             {getProjectTags(firstProject).map((tag) => <li>{tag}</li>)}
           </ul>
@@ -62,7 +64,10 @@ const getProjectTags = (item: (typeof workItems)[number]) => [item.category, ite
                 }
               </div>
               <div class="showcase-caption">
-                <h2>{item.title}</h2>
+                <div class="showcase-caption-copy">
+                  <h2>{item.client}</h2>
+                  <p>{item.title}</p>
+                </div>
                 <ul aria-label={`${item.client} tags`}>
                   {getProjectTags(item).map((tag) => <li>{tag}</li>)}
                 </ul>
@@ -71,29 +76,6 @@ const getProjectTags = (item: (typeof workItems)[number]) => [item.category, ite
           ))
         }
       </div>
-
-      <a class="showcase-project featured" href={`/work/${finalProject.slug}/`} data-reveal>
-        <div class="showcase-media" aria-hidden="true">
-          {
-            getProjectImages(finalProject).map((image) => (
-              <OptimizedImage
-                src={image}
-                alt=""
-                loading="lazy"
-                sizes="(min-width: 1080px) 1240px, 100vw"
-                widths={[640, 960, 1280, 1600]}
-                quality={64}
-              />
-            ))
-          }
-        </div>
-        <div class="showcase-caption">
-          <h2>{finalProject.title}</h2>
-          <ul aria-label={`${finalProject.client} tags`}>
-            {getProjectTags(finalProject).map((tag) => <li>{tag}</li>)}
-          </ul>
-        </div>
-      </a>
     </section>
   </main>
 </BaseLayout>
