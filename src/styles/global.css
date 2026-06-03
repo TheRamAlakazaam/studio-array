@@ -1101,6 +1101,27 @@ html.page-leaving .page-transition span::before {
   line-height: 1.04;
 }
 
+.news-empty {
+  width: min(760px, 100%);
+  padding: 42px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.news-empty.compact {
+  display: grid;
+  width: 100%;
+  align-items: start;
+  gap: 18px;
+}
+
+.news-empty p {
+  max-width: 640px;
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+}
+
 .contrast {
   background: var(--section-bg);
   color: var(--white);
@@ -2392,12 +2413,15 @@ dd {
     padding: 112px max(20px, calc((100vw - var(--max)) / 2)) 34px;
     border: 0;
     background: var(--site-bg);
+    clip-path: inset(0 0 100% 0);
     opacity: 0;
     pointer-events: none;
-    transform: translateY(-8px);
+    transform: translateY(-14px);
     transition:
-      opacity 180ms ease,
-      transform 240ms ease;
+      clip-path 420ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease,
+      transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0ms linear 420ms;
     visibility: hidden;
   }
 
@@ -2420,9 +2444,11 @@ dd {
   }
 
   .site-header.menu-open .site-nav {
+    clip-path: inset(0);
     opacity: 1;
     pointer-events: auto;
     transform: translateY(0);
+    transition-delay: 0ms;
     visibility: visible;
   }
 
@@ -2442,7 +2468,37 @@ dd {
     font-size: 3.85rem;
     font-weight: 700;
     line-height: 0.94;
+    opacity: 0;
+    transform: translateY(-18px);
+    transition:
+      opacity 260ms ease,
+      transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
     text-transform: uppercase;
+  }
+
+  .site-header.menu-open .site-nav a {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .site-header.menu-open .site-nav a:nth-child(1) {
+    transition-delay: 90ms;
+  }
+
+  .site-header.menu-open .site-nav a:nth-child(2) {
+    transition-delay: 145ms;
+  }
+
+  .site-header.menu-open .site-nav a:nth-child(3) {
+    transition-delay: 200ms;
+  }
+
+  .site-header.menu-open .site-nav a:nth-child(4) {
+    transition-delay: 255ms;
+  }
+
+  .site-header.menu-open .site-nav a:nth-child(5) {
+    transition-delay: 310ms;
   }
 
   .site-nav a:last-child {

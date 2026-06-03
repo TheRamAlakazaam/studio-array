@@ -5,6 +5,7 @@ import { newsItems } from '../../data/site';
 
 const [latestNews, ...otherNews] = newsItems;
 const supportingNews = otherNews;
+const hasNews = newsItems.length > 0;
 ---
 
 <BaseLayout
@@ -14,93 +15,103 @@ const supportingNews = otherNews;
   <main>
     <section class="page-hero news-hero" aria-labelledby="news-title">
       <p class="eyebrow">Read all about it</p>
-      <h1 id="news-title">Check out our impact</h1>
+      <h1 id="news-title">{hasNews ? 'Check out our impact' : "We're making waves."}</h1>
     </section>
 
     <section class="work-showcase news-showcase" aria-label="News articles">
-      <div class="news-toolbar" data-reveal>
-        <label class="news-search" aria-label="Search news">
-          <svg aria-hidden="true" viewBox="0 0 24 24">
-            <path
-              d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="2"
-            />
-          </svg>
-          <input type="search" placeholder="Search" autocomplete="off" data-news-search />
-        </label>
-      </div>
-
       {
-        latestNews && (
-          <a
-            class="showcase-project featured news-story-card"
-            href={`/news/${latestNews.slug}/`}
-            data-news-card
-            data-news-search-text={`${latestNews.title} ${latestNews.dek} ${latestNews.category} ${latestNews.date}`}
-            data-reveal
-          >
-            <div class="showcase-media" aria-hidden="true">
-              <OptimizedImage
-                src={latestNews.image}
-                alt=""
-                loading="eager"
-                fetchpriority="high"
-                sizes="(min-width: 1080px) 1240px, 100vw"
-                widths={[640, 960, 1280, 1600]}
-                quality={64}
-              />
+        hasNews ? (
+          <>
+            <div class="news-toolbar" data-reveal>
+              <label class="news-search" aria-label="Search news">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path
+                    d="m21 21-4.3-4.3m1.3-5.2a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  />
+                </svg>
+                <input type="search" placeholder="Search" autocomplete="off" data-news-search />
+              </label>
             </div>
-            <div class="showcase-caption">
-              <div class="showcase-caption-copy">
-                <h2>{latestNews.title}</h2>
-                <p>{latestNews.dek}</p>
-              </div>
-              <ul aria-label={`${latestNews.title} tags`}>
-                <li>{latestNews.category}</li>
-                <li>{latestNews.date}</li>
-              </ul>
+
+            {
+              latestNews && (
+                <a
+                  class="showcase-project featured news-story-card"
+                  href={`/news/${latestNews.slug}/`}
+                  data-news-card
+                  data-news-search-text={`${latestNews.title} ${latestNews.dek} ${latestNews.category} ${latestNews.date}`}
+                  data-reveal
+                >
+                  <div class="showcase-media" aria-hidden="true">
+                    <OptimizedImage
+                      src={latestNews.image}
+                      alt=""
+                      loading="eager"
+                      fetchpriority="high"
+                      sizes="(min-width: 1080px) 1240px, 100vw"
+                      widths={[640, 960, 1280, 1600]}
+                      quality={64}
+                    />
+                  </div>
+                  <div class="showcase-caption">
+                    <div class="showcase-caption-copy">
+                      <h2>{latestNews.title}</h2>
+                      <p>{latestNews.dek}</p>
+                    </div>
+                    <ul aria-label={`${latestNews.title} tags`}>
+                      <li>{latestNews.category}</li>
+                      <li>{latestNews.date}</li>
+                    </ul>
+                  </div>
+                </a>
+              )
+            }
+
+            <div class="showcase-grid news-showcase-grid">
+              {
+                supportingNews.map((item) => (
+                  <a
+                    class="showcase-project news-story-card"
+                    href={`/news/${item.slug}/`}
+                    data-news-card
+                    data-news-search-text={`${item.title} ${item.dek} ${item.category} ${item.date}`}
+                    data-reveal
+                  >
+                    <div class="showcase-media" aria-hidden="true">
+                      <OptimizedImage
+                        src={item.image}
+                        alt=""
+                        loading="lazy"
+                        sizes="(min-width: 1080px) 50vw, 100vw"
+                        widths={[480, 720, 960, 1280, 1600]}
+                      />
+                    </div>
+                    <div class="showcase-caption">
+                      <div class="showcase-caption-copy">
+                        <h2>{item.title}</h2>
+                        <p>{item.dek}</p>
+                      </div>
+                      <ul aria-label={`${item.title} tags`}>
+                        <li>{item.category}</li>
+                        <li>{item.date}</li>
+                      </ul>
+                    </div>
+                  </a>
+                ))
+              }
             </div>
-          </a>
+          </>
+        ) : (
+          <div class="news-empty" data-reveal>
+            <p>Coming soon.</p>
+          </div>
         )
       }
-
-      <div class="showcase-grid news-showcase-grid">
-        {
-          supportingNews.map((item) => (
-            <a
-              class="showcase-project news-story-card"
-              href={`/news/${item.slug}/`}
-              data-news-card
-              data-news-search-text={`${item.title} ${item.dek} ${item.category} ${item.date}`}
-              data-reveal
-            >
-              <div class="showcase-media" aria-hidden="true">
-                <OptimizedImage
-                  src={item.image}
-                  alt=""
-                  loading="lazy"
-                  sizes="(min-width: 1080px) 50vw, 100vw"
-                  widths={[480, 720, 960, 1280, 1600]}
-                />
-              </div>
-              <div class="showcase-caption">
-                <div class="showcase-caption-copy">
-                  <h2>{item.title}</h2>
-                  <p>{item.dek}</p>
-                </div>
-                <ul aria-label={`${item.title} tags`}>
-                  <li>{item.category}</li>
-                  <li>{item.date}</li>
-                </ul>
-              </div>
-            </a>
-          ))
-        }
-      </div>
     </section>
 
     <script is:inline>
