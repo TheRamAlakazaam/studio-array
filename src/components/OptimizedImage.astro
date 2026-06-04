@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  src: ImageMetadata;
+  src: ImageMetadata | string;
   alt?: string;
   class?: string;
   loading?: 'eager' | 'lazy';
@@ -29,21 +29,36 @@ const {
   ...attrs
 } = Astro.props;
 
-const width = widths[widths.length - 1] ?? src.width;
+const isPublicOrRemoteImage = typeof src === 'string';
+const width = isPublicOrRemoteImage ? undefined : widths[widths.length - 1] ?? src.width;
 ---
 
-<Image
-  src={src}
-  alt={alt}
-  class={className}
-  width={width}
-  loading={loading}
-  decoding={decoding}
-  fetchpriority={fetchpriority}
-  sizes={sizes}
-  widths={widths}
-  quality={quality}
-  format="webp"
-  priority={priority}
-  {...attrs}
-/>
+{
+  isPublicOrRemoteImage ? (
+    <img
+      src={src}
+      alt={alt}
+      class={className}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchpriority}
+      {...attrs}
+    />
+  ) : (
+    <Image
+      src={src}
+      alt={alt}
+      class={className}
+      width={width}
+      loading={loading}
+      decoding={decoding}
+      fetchpriority={fetchpriority}
+      sizes={sizes}
+      widths={widths}
+      quality={quality}
+      format="webp"
+      priority={priority}
+      {...attrs}
+    />
+  )
+}

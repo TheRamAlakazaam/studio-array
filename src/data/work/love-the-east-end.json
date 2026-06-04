@@ -8,8 +8,12 @@
   "region": "Houston",
   "capability": "Campaign / Social / Community Storytelling",
   "year": "Current",
-  "imageIndex": 4,
-  "galleryStart": 5,
+  "image": "apprentice-ship-program-6024",
+  "gallery": [
+    "apprentice-ship-program-6028",
+    "apprentice-ship-program-6032",
+    "apprentice-ship-program-6035"
+  ],
   "summary": "A community-facing campaign with The East End Houston Cultural District, inviting people to spend February discovering the food, music, artists, venues, murals, studios, and public spaces that make the neighborhood feel alive.",
   "challenge": "The district wanted the month of love to feel like an open invitation, not a single event. The campaign needed to encourage people to explore at their own pace while still giving them specific places, faces, and stories to follow.",
   "approach": "Array Studio shaped social storytelling around visits with East End businesses and cultural spaces, including Wonky Power, The List, Ironworks, Mood Room, Aurora Picture Show, Finca Tres Robles, and the Esplanade on Navigation. The content focused on the people and everyday details that make each stop worth knowing.",

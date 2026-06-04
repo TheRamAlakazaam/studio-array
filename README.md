@@ -30,6 +30,26 @@ npm run build
 npm run preview
 ```
 
+## Editing Work And News Media
+
+Work entries live in `src/data/work/*.json`; news entries live in
+`src/data/news/*.json`. Set the main card/hero image with `image`. Work entries
+can also set the hover/gallery images with `gallery`:
+
+```json
+{
+  "image": "apprentice-ship-program-6002",
+  "gallery": [
+    "apprentice-ship-program-6009",
+    "apprentice-ship-program-6012",
+    "apprentice-ship-program-6020"
+  ]
+}
+```
+
+You can use a named media key from `src/data/media.ts`, or put a file in
+`public/images` and use its public path, such as `/images/example.jpg`.
+
 Direct upload with Wrangler:
 
 ```sh

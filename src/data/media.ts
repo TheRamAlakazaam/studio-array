@@ -17,23 +17,27 @@ import photoMay16 from '../assets/images/Photo May 16 2026, 7 46 12 PM.jpg';
 import photoMay17 from '../assets/images/Photo May 17 2026, 7 35 10 PM.jpg';
 import photoMay19 from '../assets/images/Photo May 19 2026, 9 12 11 PM.jpg';
 
-export const placeholderImages = [
-  apprenticeShipProgram6002,
-  apprenticeShipProgram6009,
-  apprenticeShipProgram6012,
-  apprenticeShipProgram6020,
-  apprenticeShipProgram6024,
-  apprenticeShipProgram6028,
-  apprenticeShipProgram6032,
-  apprenticeShipProgram6035,
-  apprenticeShipProgram6043,
-  apprenticeShipProgram6055,
-  apprenticeShipProgram6060,
-  apprenticeShipProgram6064,
-  apprenticeShipProgram6070,
-  apprenticeShipProgram6082,
-  apprenticeShipProgram6101,
-  photoMay16,
-  photoMay17,
-  photoMay19,
-] as const;
+export const mediaLibrary = {
+  'apprentice-ship-program-6002': apprenticeShipProgram6002,
+  'apprentice-ship-program-6009': apprenticeShipProgram6009,
+  'apprentice-ship-program-6012': apprenticeShipProgram6012,
+  'apprentice-ship-program-6020': apprenticeShipProgram6020,
+  'apprentice-ship-program-6024': apprenticeShipProgram6024,
+  'apprentice-ship-program-6028': apprenticeShipProgram6028,
+  'apprentice-ship-program-6032': apprenticeShipProgram6032,
+  'apprentice-ship-program-6035': apprenticeShipProgram6035,
+  'apprentice-ship-program-6043': apprenticeShipProgram6043,
+  'apprentice-ship-program-6055': apprenticeShipProgram6055,
+  'apprentice-ship-program-6060': apprenticeShipProgram6060,
+  'apprentice-ship-program-6064': apprenticeShipProgram6064,
+  'apprentice-ship-program-6070': apprenticeShipProgram6070,
+  'apprentice-ship-program-6082': apprenticeShipProgram6082,
+  'apprentice-ship-program-6101': apprenticeShipProgram6101,
+  'photo-may-16-2026-746pm': photoMay16,
+  'photo-may-17-2026-735pm': photoMay17,
+  'photo-may-19-2026-912pm': photoMay19,
+} as const;
+
+export type MediaKey = keyof typeof mediaLibrary;
+
+export const placeholderImages = Object.values(mediaLibrary);

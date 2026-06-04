@@ -8,8 +8,12 @@
   "region": "Houston",
   "capability": "Video / Edit / Event Story",
   "year": "Current",
-  "imageIndex": 8,
-  "galleryStart": 9,
+  "image": "apprentice-ship-program-6043",
+  "gallery": [
+    "apprentice-ship-program-6055",
+    "apprentice-ship-program-6060",
+    "apprentice-ship-program-6064"
+  ],
   "summary": "A short-form video piece for The East End Houston Cultural District, capturing the music, artists, vendors, crowds, and street-level rhythm of East End Street Fest.",
   "challenge": "An event video has to move quickly while still making the place feel specific. The goal was to carry the festival's energy without turning the day into a generic recap.",
   "approach": "Array Studio shaped the edit around motion, performance moments, community interactions, vendor details, and the visual texture that makes the festival feel rooted in the East End.",
