@@ -7,13 +7,9 @@
   "sector": "Community",
   "region": "Houston",
   "capability": "Documentation / Social / Campaign Support",
-  "year": "Current",
-  "image": "apprentice-ship-program-6002",
-  "gallery": [
-    "apprentice-ship-program-6009",
-    "apprentice-ship-program-6012",
-    "apprentice-ship-program-6020"
-  ],
+  "year": "2026",
+  "imageIndex": 0,
+  "galleryStart": 0,
   "summary": "Process documentation for a colorful Second Ward futbolito court with DUAL and Harris County Precinct 2, turning a vacant site into a public place for play, art, and neighborhood connection.",
   "challenge": "The court sits at the intersection of World Cup momentum and long-term community use. The story needed to show the excitement around soccer while making clear that the project belongs to the neighborhood beyond the tournament moment.",
   "approach": "Array Studio documented the process from buildout through launch, capturing the artwork, court details, community partners, pickup play, and the way families and players began using the space almost immediately.",
