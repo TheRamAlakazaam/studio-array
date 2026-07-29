@@ -2,16 +2,20 @@
   "order": 4,
   "slug": "artist-apprenticeship-documentation",
   "client": "Artist Apprenticeship Documentation",
-  "title": "Documenting the apprenticeship with The East End Cultural District and Betirri",
+  "title": "Following a public art apprenticeship from open call to installation",
   "category": "Documentation",
   "sector": "Public Art",
   "region": "Houston",
   "capability": "Photography / Video / Program Story",
   "year": "Current",
-  "imageIndex": 12,
-  "galleryStart": 13,
-  "summary": "Documentation for The East End Cultural District artist apprenticeship led by head artist Betirri.",
-  "challenge": "The apprenticeship is not just a final artwork. The story lives in the process, the learning, the studio time, and the relationship between the head artist and apprentices.",
-  "approach": "Array Studio documents the program through process-focused photography, video, and story pieces that keep the artists and the work at the center.",
-  "outcome": "The documentation gives the district and the artists a clear record of the program as it develops, not just what it looks like at the end."
+  "image": "apprentice-ship-program-6070",
+  "gallery": [
+    "apprentice-ship-program-6082",
+    "apprentice-ship-program-6101",
+    "photo-may-16-2026-746pm"
+  ],
+  "summary": "Documentation for The East End Houston Cultural District Public Art Apprenticeship, following six selected artists working with Betirri on a 250-foot mural near the Harrisburg tunnel.",
+  "challenge": "The program stretches from an open call for aspiring muralists into studio learning, collaboration, and a large-scale public artwork connected to Houston's World Cup moment. The story needed to hold the final mural, the selected artists, and the learning process with equal care.",
+  "approach": "Array Studio documented the launch meeting in the studio space provided by Magpies & Peacocks, then continued building behind-the-scenes coverage, artist interviews, and process visuals around Betirri and the apprenticeship team as the mural developed.",
+  "outcome": "The documentation frames the mural as both a public artwork and an investment in local creative growth, showing how artists bring their own identities, perspectives, and skills into a shared piece for the East End."
 }

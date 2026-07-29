@@ -1,4 +1,4 @@
-import { placeholderImages } from './media';
+import { mediaLibrary, placeholderImages, type MediaKey } from './media';
 
 export const instagramUrl = 'https://www.instagram.com/wearearraystudio/';
 export const emailAddress = 'hello@studio-array.com';
@@ -6,15 +6,50 @@ export const emailUrl = `mailto:${emailAddress}?subject=Array%20Studio%20project
 
 export { placeholderImages } from './media';
 
-const getPlaceholderImage = (index: number) => placeholderImages[index % placeholderImages.length];
+type EditableMedia = MediaKey | `/${string}` | `http://${string}` | `https://${string}`;
+
+const isMediaKey = (value: string): value is MediaKey => value in mediaLibrary;
+const isPublicOrRemoteMedia = (value: string) =>
+  value.startsWith('/') || value.startsWith('http://') || value.startsWith('https://');
+
+const getPlaceholderImage = (index: number) => {
+  const normalizedIndex = ((Math.trunc(index) % placeholderImages.length) + placeholderImages.length) % placeholderImages.length;
+  return placeholderImages[normalizedIndex] ?? placeholderImages[0];
+};
+
+const getEditableMedia = (media: unknown, fallbackIndex: number) => {
+  if (typeof media === 'string') {
+    const value = media.trim();
+
+    if (isMediaKey(value)) {
+      return mediaLibrary[value];
+    }
+
+    if (isPublicOrRemoteMedia(value)) {
+      return value;
+    }
+  }
+
+  return getPlaceholderImage(fallbackIndex);
+};
+
 const getPlaceholderGallery = (startIndex: number) => [
   getPlaceholderImage(startIndex),
   getPlaceholderImage(startIndex + 1),
   getPlaceholderImage(startIndex + 2),
 ];
 
+const getEditableGallery = (gallery: unknown, fallbackStartIndex: number) => {
+  if (Array.isArray(gallery) && gallery.length > 0) {
+    return gallery.map((media, index) => getEditableMedia(media, fallbackStartIndex + index));
+  }
+
+  return getPlaceholderGallery(fallbackStartIndex);
+};
+
 export const homepageVideo = {
-  src: '/images/Video%20May%2021%202026,%2012%2049%2008%20AM.mov',
+  src: '/images/home-hero.mp4',
+  type: 'video/mp4',
   poster: getPlaceholderImage(0),
 } as const;
 
@@ -111,6 +146,8 @@ type WorkContent = {
   region: string;
   capability: string;
   year: string;
+  image?: EditableMedia;
+  gallery?: EditableMedia[];
   imageIndex?: number;
   galleryStart?: number;
   summary: string;
@@ -127,6 +164,7 @@ type NewsContent = {
   title: string;
   dek: string;
   date: string;
+  image?: EditableMedia;
   imageIndex?: number;
   body: string[];
 };
@@ -159,13 +197,13 @@ export const workItems = workContent.map((item, index) => {
   return {
     ...item,
     number: String(index + 1).padStart(2, '0'),
-    image: getPlaceholderImage(imageIndex),
-    gallery: getPlaceholderGallery(galleryStart),
+    image: getEditableMedia(item.image, imageIndex),
+    gallery: getEditableGallery(item.gallery, galleryStart),
   };
 });
 
 export const newsItems = newsContent.map((item) => ({
   ...item,
   body: item.body ?? [],
-  image: getPlaceholderImage(getImageIndex(item.imageIndex)),
+  image: getEditableMedia(item.image, getImageIndex(item.imageIndex)),
 }));

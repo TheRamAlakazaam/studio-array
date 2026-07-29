@@ -15,11 +15,12 @@ const {
 const currentPath = Astro.url.pathname;
 const normalizePath = (path: string) => (path === '/' ? '/' : path.replace(/\/$/, ''));
 const activePath = normalizePath(currentPath);
+const isHomeRoute = activePath === '/';
 const currentYear = new Date().getFullYear();
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" class:list={{ 'home-route': isHomeRoute }}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,6 +35,12 @@ const currentYear = new Date().getFullYear();
     />
     <script is:inline>
       document.documentElement.classList.add('page-entering');
+      if (
+        document.documentElement.classList.contains('home-route') &&
+        !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
+        document.documentElement.classList.add('home-intro', 'home-scroll-locked');
+      }
     </script>
     <slot name="head" />
   </head>
@@ -110,7 +117,19 @@ const currentYear = new Date().getFullYear();
 
     <script is:inline>
       const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const homeIntroDuration = 3000;
+      const hasHomeIntro = document.documentElement.classList.contains('home-intro');
       const tiltItems = document.querySelectorAll('[data-tilt]');
+
+      const finishHomeIntro = () => {
+        document.documentElement.classList.remove('home-intro', 'home-scroll-locked');
+      };
+
+      if (hasHomeIntro) {
+        window.setTimeout(finishHomeIntro, homeIntroDuration);
+      } else {
+        finishHomeIntro();
+      }
 
       tiltItems.forEach((item) => {
         item.addEventListener('pointermove', (event) => {
