@@ -22,7 +22,7 @@ const currentYear = new Date().getFullYear();
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title}</title>
     <link rel="icon" href="/favicon.svg" />
@@ -139,9 +139,11 @@ const currentYear = new Date().getFullYear();
 
       revealGroups.forEach((group) => {
         const groupItems = Array.from(group.querySelectorAll('[data-reveal]'));
+        const columnCount = getComputedStyle(group).gridTemplateColumns.split(' ').length || 1;
 
         groupItems.forEach((item, index) => {
-          item.style.setProperty('--reveal-delay', `${Math.min(index * 80, 280)}ms`);
+          const rowIndex = Math.floor(index / columnCount);
+          item.style.setProperty('--reveal-delay', `${Math.min(rowIndex * 80, 280)}ms`);
         });
       });
 
