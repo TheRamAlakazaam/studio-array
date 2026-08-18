@@ -126,16 +126,24 @@ const { item } = Astro.props;
             </label>
             <ul class="dropzone-filelist" data-dropzone-filelist aria-live="polite" />
           </div>
+          <p class="field-error" data-dropzone-error hidden aria-live="polite" />
         </fieldset>
 
         <label>
           <span>Work titles &amp; descriptions (PDF)</span>
-          <input name="workDetails" type="file" accept="application/pdf,.pdf" required />
+          <input name="workDetails" type="file" accept="application/pdf,.pdf" required data-pdf-input />
           <span class="field-hint">One PDF listing a title and short description for each image, in the same order you uploaded them.</span>
         </label>
+        <p class="field-error" data-pdf-error hidden aria-live="polite" />
 
         <div class="form-actions">
-          <button class="button primary" type="submit">Submit application</button>
+          <button class="button primary" type="submit" data-submit-button>Submit application</button>
+        </div>
+        <div class="upload-progress" data-upload-progress hidden>
+          <div class="upload-progress-track">
+            <div class="upload-progress-bar" data-upload-progress-bar></div>
+          </div>
+          <p data-upload-progress-label>Uploading… 0%</p>
         </div>
       </form>
     </section>
@@ -159,12 +167,25 @@ const { item } = Astro.props;
         }
       }
 
+      const MIN_WORK_IMAGES = 5;
+      const MAX_WORK_IMAGES = 7;
+      const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+      const MAX_PDF_BYTES = 10 * 1024 * 1024;
+
+      const formatBytes = (bytes) => `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
+
       const dropzone = document.querySelector('[data-dropzone]');
       const dropzoneInput = document.querySelector('[data-dropzone-input]');
       const dropzoneFilelist = document.querySelector('[data-dropzone-filelist]');
+      const dropzoneError = document.querySelector('[data-dropzone-error]');
+      const pdfInput = document.querySelector('[data-pdf-input]');
+      const pdfError = document.querySelector('[data-pdf-error]');
 
-      const MIN_WORK_IMAGES = 5;
-      const MAX_WORK_IMAGES = 7;
+      const showError = (el, message) => {
+        if (!el) return;
+        el.hidden = !message;
+        el.textContent = message || '';
+      };
 
       const renderFileList = () => {
         if (!dropzoneFilelist || !dropzoneInput) return;
@@ -178,10 +199,35 @@ const { item } = Astro.props;
           }),
         );
 
+        const oversized = files.filter((file) => file.size > MAX_IMAGE_BYTES);
+        const messages = [];
+
+        if (oversized.length) {
+          messages.push(
+            `Too large (max 5MB each): ${oversized.map((file) => `${file.name} (${formatBytes(file.size)})`).join(', ')}.`,
+          );
+        }
+
         if (files.length > 0 && (files.length < MIN_WORK_IMAGES || files.length > MAX_WORK_IMAGES)) {
-          dropzoneInput.setCustomValidity(`Please select between ${MIN_WORK_IMAGES} and ${MAX_WORK_IMAGES} images (${files.length} selected).`);
+          messages.push(`Please select between ${MIN_WORK_IMAGES} and ${MAX_WORK_IMAGES} images (${files.length} selected).`);
+        }
+
+        const message = messages.join(' ');
+        showError(dropzoneError, message);
+        dropzoneInput.setCustomValidity(message);
+      };
+
+      const validatePdf = () => {
+        if (!pdfInput) return;
+        const file = pdfInput.files?.[0];
+
+        if (file && file.size > MAX_PDF_BYTES) {
+          const message = `${file.name} is ${formatBytes(file.size)} — please keep the PDF under 10MB.`;
+          showError(pdfError, message);
+          pdfInput.setCustomValidity(message);
         } else {
-          dropzoneInput.setCustomValidity('');
+          showError(pdfError, '');
+          pdfInput.setCustomValidity('');
         }
       };
 
@@ -210,6 +256,72 @@ const { item } = Astro.props;
           }
         });
       }
+
+      pdfInput?.addEventListener('change', validatePdf);
+
+      const form = document.querySelector('.open-call-form');
+      const submitButton = document.querySelector('[data-submit-button]');
+      const progressWrap = document.querySelector('[data-upload-progress]');
+      const progressBar = document.querySelector('[data-upload-progress-bar]');
+      const progressLabel = document.querySelector('[data-upload-progress-label]');
+
+      const resetUploadUi = () => {
+        submitButton?.removeAttribute('disabled');
+        if (progressWrap) progressWrap.hidden = true;
+        if (progressBar) progressBar.style.width = '0%';
+      };
+
+      form?.addEventListener('submit', (event) => {
+        event.preventDefault();
+        renderFileList();
+        validatePdf();
+
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+
+        submitButton?.setAttribute('disabled', 'true');
+        if (progressWrap) progressWrap.hidden = false;
+        if (progressBar) progressBar.style.width = '0%';
+        if (progressLabel) progressLabel.textContent = 'Uploading… 0%';
+        if (formStatus) formStatus.hidden = true;
+
+        const xhr = new XMLHttpRequest();
+        xhr.open('POST', form.action);
+
+        xhr.upload.addEventListener('progress', (progressEvent) => {
+          if (!progressEvent.lengthComputable) return;
+          const percent = Math.round((progressEvent.loaded / progressEvent.total) * 100);
+          if (progressBar) progressBar.style.width = `${percent}%`;
+          if (progressLabel) progressLabel.textContent = `Uploading… ${percent}%`;
+        });
+
+        xhr.addEventListener('load', () => {
+          if (xhr.status >= 200 && xhr.status < 400) {
+            window.location.href = xhr.responseURL || form.action;
+            return;
+          }
+
+          resetUploadUi();
+          if (formStatus) {
+            formStatus.hidden = false;
+            formStatus.textContent = 'Something went wrong. Please email art.arraystudio@gmail.com directly.';
+            formStatus.dataset.state = 'error';
+          }
+        });
+
+        xhr.addEventListener('error', () => {
+          resetUploadUi();
+          if (formStatus) {
+            formStatus.hidden = false;
+            formStatus.textContent = 'Upload failed. Please check your connection and try again.';
+            formStatus.dataset.state = 'error';
+          }
+        });
+
+        xhr.send(new FormData(form));
+      });
     </script>
   </main>
 </BaseLayout>
