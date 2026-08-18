@@ -139,7 +139,11 @@ export const onRequestPost = async ({ request, env, waitUntil }: any) => {
 
   // Best-effort confirmation to the applicant. Sent in the background (via waitUntil)
   // so it never adds to the response time — the studio notification above is what
-  // actually needs to succeed before we redirect.
+  // actually needs to succeed before we redirect. Failures here are logged (visible
+  // in `wrangler pages deployment tail` / the Cloudflare dashboard Functions logs)
+  // instead of being silently swallowed, since Resend can reject a recipient (e.g. a
+  // sending domain that isn't verified yet only allows delivery to the account's own
+  // address) without the fetch itself throwing.
   const confirmation = sendResendEmail(apiKey, {
     from: fromEmail,
     to: [email],
@@ -157,7 +161,15 @@ export const onRequestPost = async ({ request, env, waitUntil }: any) => {
       <p>Thanks for applying to ${escapeHtml(callTitle)}. We've received your submission and will be in touch once review begins.</p>
       <p>— Array Studio</p>
     `,
-  }).catch(() => {});
+  })
+    .then(async (res) => {
+      if (!res.ok) {
+        console.error('open-call-submit: confirmation email failed', res.status, await res.text());
+      }
+    })
+    .catch((err) => {
+      console.error('open-call-submit: confirmation email threw', err);
+    });
 
   if (typeof waitUntil === 'function') {
     waitUntil(confirmation);
