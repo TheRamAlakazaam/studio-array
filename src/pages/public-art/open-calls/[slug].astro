@@ -107,7 +107,7 @@ const { item } = Astro.props;
         <fieldset class="work-upload-fieldset">
           <legend>
             <span>Works (5–7 images)</span>
-            <p>Drop 5 to 7 images of past work here, or click to browse. JPG or PNG, under ~5MB each.</p>
+            <p>Drop 5 to 7 images of past work here, or click to browse. JPG or PNG — large images are compressed automatically.</p>
           </legend>
           <div class="dropzone" data-dropzone>
             <input
@@ -187,6 +187,43 @@ const { item } = Astro.props;
         el.textContent = message || '';
       };
 
+      const compressImage = async (file, { maxDimension = 1600, quality = 0.82 } = {}) => {
+        if (!file.type.startsWith('image/') || file.type === 'image/svg+xml') return file;
+
+        try {
+          const bitmap = await createImageBitmap(file);
+          const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+
+          if (scale >= 1 && file.size <= 1.5 * 1024 * 1024) {
+            bitmap.close?.();
+            return file;
+          }
+
+          const targetWidth = Math.max(1, Math.round(bitmap.width * scale));
+          const targetHeight = Math.max(1, Math.round(bitmap.height * scale));
+          const canvas = document.createElement('canvas');
+          canvas.width = targetWidth;
+          canvas.height = targetHeight;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(bitmap, 0, 0, targetWidth, targetHeight);
+          bitmap.close?.();
+
+          const outputType = file.type === 'image/png' ? 'image/png' : 'image/jpeg';
+          const blob = await new Promise((resolve) => canvas.toBlob(resolve, outputType, quality));
+
+          if (!blob || blob.size >= file.size) return file;
+
+          const newName =
+            outputType === 'image/jpeg' && !/\.jpe?g$/i.test(file.name)
+              ? file.name.replace(/\.[^.]+$/, '') + '.jpg'
+              : file.name;
+
+          return new File([blob], newName, { type: outputType, lastModified: Date.now() });
+        } catch {
+          return file;
+        }
+      };
+
       const renderFileList = () => {
         if (!dropzoneFilelist || !dropzoneInput) return;
         const files = Array.from(dropzoneInput.files ?? []);
@@ -194,7 +231,7 @@ const { item } = Astro.props;
         dropzoneFilelist.replaceChildren(
           ...files.map((file) => {
             const li = document.createElement('li');
-            li.textContent = file.name;
+            li.textContent = `${file.name} (${formatBytes(file.size)})`;
             return li;
           }),
         );
@@ -231,8 +268,32 @@ const { item } = Astro.props;
         }
       };
 
+      let isProcessingFiles = false;
+
+      const processFiles = async (fileList) => {
+        const files = Array.from(fileList);
+        if (!files.length) return;
+
+        isProcessingFiles = true;
+        dropzone?.classList.add('is-processing');
+        if (dropzoneFilelist) {
+          const li = document.createElement('li');
+          li.textContent = 'Compressing images…';
+          dropzoneFilelist.replaceChildren(li);
+        }
+
+        const compressed = await Promise.all(files.map((file) => compressImage(file)));
+        const dataTransfer = new DataTransfer();
+        compressed.forEach((file) => dataTransfer.items.add(file));
+        dropzoneInput.files = dataTransfer.files;
+
+        dropzone?.classList.remove('is-processing');
+        isProcessingFiles = false;
+        renderFileList();
+      };
+
       if (dropzone && dropzoneInput) {
-        dropzoneInput.addEventListener('change', renderFileList);
+        dropzoneInput.addEventListener('change', () => processFiles(dropzoneInput.files));
 
         ['dragenter', 'dragover'].forEach((eventName) => {
           dropzone.addEventListener(eventName, (event) => {
@@ -250,10 +311,7 @@ const { item } = Astro.props;
 
         dropzone.addEventListener('drop', (event) => {
           const files = event.dataTransfer?.files;
-          if (files && files.length) {
-            dropzoneInput.files = files;
-            renderFileList();
-          }
+          if (files && files.length) processFiles(files);
         });
       }
 
@@ -273,6 +331,16 @@ const { item } = Astro.props;
 
       form?.addEventListener('submit', (event) => {
         event.preventDefault();
+
+        if (isProcessingFiles) {
+          if (formStatus) {
+            formStatus.hidden = false;
+            formStatus.textContent = 'Still compressing images — try submitting again in a moment.';
+            formStatus.dataset.state = 'error';
+          }
+          return;
+        }
+
         renderFileList();
         validatePdf();
 

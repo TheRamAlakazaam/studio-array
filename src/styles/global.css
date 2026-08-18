@@ -1784,6 +1784,14 @@ dd {
   background: var(--panel);
 }
 
+.dropzone.is-processing {
+  opacity: 0.7;
+}
+
+.dropzone.is-processing .dropzone-input {
+  pointer-events: none;
+}
+
 .dropzone-input {
   position: absolute;
   inset: 0;

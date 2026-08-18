@@ -1,4 +1,4 @@
-import { clean, escapeHtml } from './_lib';
+import { clean, escapeHtml, sendResendEmail } from './_lib';
 
 const CONTACT_TO_EMAIL = 'art.arraystudio@gmail.com';
 const MIN_WORK_IMAGES = 5;
@@ -30,7 +30,7 @@ const bytesToBase64 = (bytes: ArrayBuffer) => {
 const isPdf = (file: File) =>
   file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
 
-export const onRequestPost = async ({ request, env }: any) => {
+export const onRequestPost = async ({ request, env, waitUntil }: any) => {
   const formData = await request.formData();
   const bindings = env ?? {};
   const slug = clean(formData.get('slug'), 200);
@@ -123,25 +123,46 @@ export const onRequestPost = async ({ request, env }: any) => {
     <p><strong>Works:</strong> ${workImages.length} images attached, titles and descriptions in the attached PDF.</p>
   `;
 
-  const response = await fetch('https://api.resend.com/emails', {
-    method: 'POST',
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify({
-      from: fromEmail,
-      to: [toEmail],
-      reply_to: email,
-      subject,
-      text,
-      html,
-      attachments,
-    }),
+  const response = await sendResendEmail(apiKey, {
+    from: fromEmail,
+    to: [toEmail],
+    reply_to: email,
+    subject,
+    text,
+    html,
+    attachments,
   });
 
   if (!response.ok) {
     return redirectToCall(request, slug, `?call=${encodeURIComponent(slug)}&error=send`);
+  }
+
+  // Best-effort confirmation to the applicant. Sent in the background (via waitUntil)
+  // so it never adds to the response time — the studio notification above is what
+  // actually needs to succeed before we redirect.
+  const confirmation = sendResendEmail(apiKey, {
+    from: fromEmail,
+    to: [email],
+    reply_to: toEmail,
+    subject: `We received your application — ${callTitle}`,
+    text: [
+      `Hi ${artistName},`,
+      '',
+      `Thanks for applying to ${callTitle}. We've received your submission and will be in touch once review begins.`,
+      '',
+      '— Array Studio',
+    ].join('\n'),
+    html: `
+      <p>Hi ${escapeHtml(artistName)},</p>
+      <p>Thanks for applying to ${escapeHtml(callTitle)}. We've received your submission and will be in touch once review begins.</p>
+      <p>— Array Studio</p>
+    `,
+  }).catch(() => {});
+
+  if (typeof waitUntil === 'function') {
+    waitUntil(confirmation);
+  } else {
+    await confirmation;
   }
 
   return redirectToCall(request, slug, `?call=${encodeURIComponent(slug)}&sent=1`);
