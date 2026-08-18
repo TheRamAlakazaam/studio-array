@@ -1,0 +1,215 @@
+---
+import OptimizedImage from '../../../components/OptimizedImage.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { openCallItems } from '../../../data/site';
+
+export function getStaticPaths() {
+  return openCallItems.map((item) => ({
+    params: { slug: item.slug },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+---
+
+<BaseLayout title={`${item.title} | Array Studio Public Art`} description={item.dek}>
+  <main>
+    <article>
+      <section class="article-hero" aria-labelledby="call-title">
+        <OptimizedImage
+          class="article-hero-media"
+          src={item.image}
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+          sizes="100vw"
+          widths={[640, 960, 1280, 1600]}
+          quality={64}
+        />
+        <a class="case-return article-return" href="/public-art/open-calls/" aria-label="Back to Open Calls" title="Back to Open Calls">
+          <span aria-hidden="true">&larr;</span>
+        </a>
+        <div class="article-hero-copy" data-reveal>
+          <p class="eyebrow">{item.status} / {item.deadline}</p>
+          <h1 id="call-title">{item.title}</h1>
+        </div>
+      </section>
+
+      <section class="article-overview" aria-label="Call overview">
+        <div class="article-intro" data-reveal>
+          <p class="eyebrow">Open Call</p>
+          <h2>{item.dek}</h2>
+        </div>
+        <dl class="article-meta" data-reveal>
+          <div>
+            <dt>Status</dt>
+            <dd>{item.status}</dd>
+          </div>
+          <div>
+            <dt>Deadline</dt>
+            <dd>{item.deadline}</dd>
+          </div>
+          <div>
+            <dt>Eligibility</dt>
+            <dd>{item.eligibility}</dd>
+          </div>
+          <div>
+            <dt>Budget</dt>
+            <dd>{item.budget}</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="article-body">
+        <div class="article-body-head" data-reveal>
+          <p class="eyebrow">About This Call</p>
+        </div>
+        <div class="article-body-copy">
+          {item.body.map((paragraph) => <p data-reveal>{paragraph}</p>)}
+        </div>
+      </section>
+    </article>
+
+    <section class="section contact-section" aria-label="Submit your work">
+      <div class="section-heading" data-reveal>
+        <p class="eyebrow">Apply</p>
+        <h2>Submit your work</h2>
+      </div>
+
+      <form class="contact-form open-call-form" action="/api/open-call-submit" method="POST" enctype="multipart/form-data" data-reveal>
+        <p class="form-status" data-form-status hidden></p>
+        <input class="form-hidden" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" />
+        <input type="hidden" name="slug" value={item.slug} />
+        <input type="hidden" name="callTitle" value={item.title} />
+
+        <label>
+          <span>Artist name</span>
+          <input name="artistName" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Full legal name</span>
+          <input name="legalName" type="text" autocomplete="name" required />
+        </label>
+        <label>
+          <span>Email</span>
+          <input name="email" type="email" autocomplete="email" required />
+        </label>
+        <label>
+          <span>Biography</span>
+          <textarea name="biography" rows="5" required></textarea>
+        </label>
+        <label>
+          <span>Artist statement</span>
+          <textarea name="artistStatement" rows="5" required></textarea>
+        </label>
+
+        <fieldset class="work-upload-fieldset">
+          <legend>
+            <span>Works (5–7 images)</span>
+            <p>Drop 5 to 7 images of past work here, or click to browse. JPG or PNG, under ~5MB each.</p>
+          </legend>
+          <div class="dropzone" data-dropzone>
+            <input
+              id="work-images"
+              class="dropzone-input"
+              name="workImages"
+              type="file"
+              accept="image/*"
+              multiple
+              required
+              data-dropzone-input
+            />
+            <label for="work-images" class="dropzone-label">
+              <strong>Drop images here</strong>
+              <span>or click to browse</span>
+            </label>
+            <ul class="dropzone-filelist" data-dropzone-filelist aria-live="polite" />
+          </div>
+        </fieldset>
+
+        <label>
+          <span>Work titles &amp; descriptions (PDF)</span>
+          <input name="workDetails" type="file" accept="application/pdf,.pdf" required />
+          <span class="field-hint">One PDF listing a title and short description for each image, in the same order you uploaded them.</span>
+        </label>
+
+        <div class="form-actions">
+          <button class="button primary" type="submit">Submit application</button>
+        </div>
+      </form>
+    </section>
+
+    <script is:inline define:vars={{ slug: item.slug }}>
+      const formStatus = document.querySelector('[data-form-status]');
+      const params = new URLSearchParams(window.location.search);
+
+      if (formStatus && params.get('call') === slug) {
+        if (params.has('sent')) {
+          formStatus.hidden = false;
+          formStatus.textContent = 'Application sent. We’ll be in touch soon.';
+        } else if (params.get('error') === 'files') {
+          formStatus.hidden = false;
+          formStatus.textContent = 'Those files were too large. Please keep each image under 5MB and try again.';
+          formStatus.dataset.state = 'error';
+        } else if (params.has('error')) {
+          formStatus.hidden = false;
+          formStatus.textContent = 'Something went wrong. Please email art.arraystudio@gmail.com directly.';
+          formStatus.dataset.state = 'error';
+        }
+      }
+
+      const dropzone = document.querySelector('[data-dropzone]');
+      const dropzoneInput = document.querySelector('[data-dropzone-input]');
+      const dropzoneFilelist = document.querySelector('[data-dropzone-filelist]');
+
+      const MIN_WORK_IMAGES = 5;
+      const MAX_WORK_IMAGES = 7;
+
+      const renderFileList = () => {
+        if (!dropzoneFilelist || !dropzoneInput) return;
+        const files = Array.from(dropzoneInput.files ?? []);
+
+        dropzoneFilelist.replaceChildren(
+          ...files.map((file) => {
+            const li = document.createElement('li');
+            li.textContent = file.name;
+            return li;
+          }),
+        );
+
+        if (files.length > 0 && (files.length < MIN_WORK_IMAGES || files.length > MAX_WORK_IMAGES)) {
+          dropzoneInput.setCustomValidity(`Please select between ${MIN_WORK_IMAGES} and ${MAX_WORK_IMAGES} images (${files.length} selected).`);
+        } else {
+          dropzoneInput.setCustomValidity('');
+        }
+      };
+
+      if (dropzone && dropzoneInput) {
+        dropzoneInput.addEventListener('change', renderFileList);
+
+        ['dragenter', 'dragover'].forEach((eventName) => {
+          dropzone.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            dropzone.classList.add('is-dragover');
+          });
+        });
+
+        ['dragleave', 'dragend', 'drop'].forEach((eventName) => {
+          dropzone.addEventListener(eventName, (event) => {
+            event.preventDefault();
+            dropzone.classList.remove('is-dragover');
+          });
+        });
+
+        dropzone.addEventListener('drop', (event) => {
+          const files = event.dataTransfer?.files;
+          if (files && files.length) {
+            dropzoneInput.files = files;
+            renderFileList();
+          }
+        });
+      }
+    </script>
+  </main>
+</BaseLayout>

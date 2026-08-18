@@ -67,6 +67,11 @@ export const navItems = [
   { label: 'Work', href: '/work/' },
   { label: 'About', href: '/about/' },
   { label: 'News', href: '/news/' },
+  {
+    label: 'Public Art',
+    href: '/public-art/open-calls/',
+    children: [{ label: 'Open Calls', href: '/public-art/open-calls/' }],
+  },
   { label: 'Services', href: '/services/' },
   { label: 'Contact', href: '/contact/' },
 ];
@@ -169,6 +174,20 @@ type NewsContent = {
   body: string[];
 };
 
+type OpenCallContent = {
+  order: number;
+  slug: string;
+  status: string;
+  title: string;
+  dek: string;
+  deadline: string;
+  eligibility: string;
+  budget: string;
+  image?: EditableMedia;
+  imageIndex?: number;
+  body: string[];
+};
+
 type JsonModule<T> = {
   default: T;
 };
@@ -190,6 +209,12 @@ const newsContent = Object.values(
   .map((module) => module.default)
   .sort((a, b) => a.order - b.order);
 
+const openCallsContent = Object.values(
+  import.meta.glob<JsonModule<OpenCallContent>>('./open-calls/*.json', { eager: true }),
+)
+  .map((module) => module.default)
+  .sort((a, b) => a.order - b.order);
+
 export const workItems = workContent.map((item, index) => {
   const imageIndex = getImageIndex(item.imageIndex);
   const galleryStart = item.galleryStart ?? imageIndex + 1;
@@ -203,6 +228,12 @@ export const workItems = workContent.map((item, index) => {
 });
 
 export const newsItems = newsContent.map((item) => ({
+  ...item,
+  body: item.body ?? [],
+  image: getEditableMedia(item.image, getImageIndex(item.imageIndex)),
+}));
+
+export const openCallItems = openCallsContent.map((item) => ({
   ...item,
   body: item.body ?? [],
   image: getEditableMedia(item.image, getImageIndex(item.imageIndex)),

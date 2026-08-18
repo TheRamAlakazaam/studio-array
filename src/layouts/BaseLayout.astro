@@ -64,6 +64,53 @@ const currentYear = new Date().getFullYear();
             const itemPath = normalizePath(item.href);
             const isActive = activePath === itemPath || (itemPath !== '/' && activePath.startsWith(itemPath));
 
+            if (item.children?.length) {
+              const isChildActive = item.children.some((child) => {
+                const childPath = normalizePath(child.href);
+                return activePath === childPath || (childPath !== '/' && activePath.startsWith(childPath));
+              });
+
+              return (
+                <div class="nav-item" data-nav-item>
+                  <div class="nav-item-row">
+                    <a
+                      href={item.href}
+                      class:list={{ 'nav-link': true, active: isActive || isChildActive }}
+                      aria-current={isActive || isChildActive ? 'page' : undefined}
+                    >
+                      {item.label}
+                    </a>
+                    <button
+                      type="button"
+                      class="nav-caret"
+                      aria-expanded="false"
+                      aria-label={`Show ${item.label} menu`}
+                      data-nav-toggle
+                    >
+                      <span aria-hidden="true" />
+                    </button>
+                  </div>
+                  <ul class="nav-dropdown" data-nav-dropdown>
+                    {
+                      item.children.map((child) => {
+                        const childPath = normalizePath(child.href);
+                        const childActive =
+                          activePath === childPath || (childPath !== '/' && activePath.startsWith(childPath));
+
+                        return (
+                          <li>
+                            <a href={child.href} aria-current={childActive ? 'page' : undefined} class:list={{ active: childActive }}>
+                              {child.label}
+                            </a>
+                          </li>
+                        );
+                      })
+                    }
+                  </ul>
+                </div>
+              );
+            }
+
             return (
               <a href={item.href} aria-current={isActive ? 'page' : undefined} class:list={{ active: isActive }}>
                 {item.label}
@@ -230,11 +277,38 @@ const currentYear = new Date().getFullYear();
         window.addEventListener('resize', requestParallax);
       }
 
+      const navItemsWithDropdown = Array.from(document.querySelectorAll('[data-nav-item]'));
+
+      const closeAllDropdowns = (except) => {
+        navItemsWithDropdown.forEach((navItem) => {
+          if (navItem === except) return;
+          navItem.classList.remove('dropdown-open');
+          navItem.querySelector('[data-nav-toggle]')?.setAttribute('aria-expanded', 'false');
+        });
+      };
+
+      navItemsWithDropdown.forEach((navItem) => {
+        const toggle = navItem.querySelector('[data-nav-toggle]');
+
+        toggle?.addEventListener('click', () => {
+          const isOpen = navItem.classList.contains('dropdown-open');
+          closeAllDropdowns(navItem);
+          navItem.classList.toggle('dropdown-open', !isOpen);
+          toggle.setAttribute('aria-expanded', String(!isOpen));
+        });
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!(event.target instanceof Element)) return;
+        if (!event.target.closest('[data-nav-item]')) closeAllDropdowns();
+      });
+
       const setMenuOpen = (isOpen) => {
         siteHeader?.classList.toggle('menu-open', isOpen);
         document.documentElement.classList.toggle('nav-open', isOpen);
         menuToggle?.setAttribute('aria-expanded', String(isOpen));
         if (menuToggle) menuToggle.textContent = isOpen ? 'Close' : 'Menu';
+        if (!isOpen) closeAllDropdowns();
       };
 
       const syncMenuMode = () => {
@@ -247,6 +321,8 @@ const currentYear = new Date().getFullYear();
           setMenuOpen(false);
           siteNav?.removeAttribute('aria-hidden');
         }
+
+        closeAllDropdowns();
       };
 
       menuToggle?.addEventListener('click', () => {

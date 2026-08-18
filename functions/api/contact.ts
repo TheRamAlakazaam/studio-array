@@ -1,3 +1,5 @@
+import { clean, escapeHtml } from './_lib';
+
 const CONTACT_TO_EMAIL = 'art.arraystudio@gmail.com';
 
 const redirectToContact = (request: { url: string }, search: string) => {
@@ -5,17 +7,6 @@ const redirectToContact = (request: { url: string }, search: string) => {
   url.search = search;
   return Response.redirect(url.toString(), 303);
 };
-
-const clean = (value: unknown, maxLength: number) =>
-  String(value ?? '').trim().slice(0, maxLength);
-
-const escapeHtml = (value: string) =>
-  value
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
 
 export const onRequestPost = async ({ request, env }: any) => {
   const formData = await request.formData();
